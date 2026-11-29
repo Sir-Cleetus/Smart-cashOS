@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controles">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controls">
    <children>
       <Button layoutX="14.0" layoutY="346.0" mnemonicParsing="false" onAction="#createSettings_Menu" prefHeight="39.0" prefWidth="122.0" text="Settings" />
       <Button layoutX="247.0" layoutY="32.0" mnemonicParsing="false" onAction="#CreateItem_Menu" prefHeight="39.0" prefWidth="106.0" text="Create Item" />

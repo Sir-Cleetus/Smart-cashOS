@@ -200,7 +200,7 @@ public class User implements Serializable {
 
 
 //    public void Sale (User User){
-//        long Start_Shift = System.currentTimeMillis();
+//        long startShift = System.currentTimeMillis();
 //
 //        do {
 //            System.out.println("What is the Amount of Money Paid");

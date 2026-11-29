@@ -13,10 +13,10 @@
       <Text layoutX="56.0" layoutY="128.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hours Worked" />
       <Text layoutX="51.0" layoutY="205.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Revenue Earned" />
       <Text layoutX="68.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User Type" />
-      <Text id="Revenue Earned" fx:id="User_Revenue" layoutX="173.0" layoutY="205.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+      <Text id="Revenue Earned" fx:id="userRevenue" layoutX="173.0" layoutY="205.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
       <Text id="User Type" fx:id="User_Type" layoutX="173.0" layoutY="271.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
       <Button id="BackOut" layoutX="170.0" layoutY="322.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="115.0" text="Go Back" />
-      <Label fx:id="User_Hours" layoutX="170.0" layoutY="115.0" text="Label" />
-      <Button id="BackOut" fx:id="Update" layoutX="311.0" layoutY="322.0" mnemonicParsing="false" onAction="#Update_Self" prefHeight="45.0" prefWidth="115.0" text="Update" />
+      <Label fx:id="userHours" layoutX="170.0" layoutY="115.0" text="Label" />
+      <Button id="BackOut" fx:id="Update" layoutX="311.0" layoutY="322.0" mnemonicParsing="false" onAction="#updateSelf" prefHeight="45.0" prefWidth="115.0" text="Update" />
    </children>
 </AnchorPane>

@@ -4,6 +4,7 @@ module cash.sample {
     requires java.sql;
     requires mysql.connector.j;
     requires io.github.cdimascio.dotenv.java;
+    requires java.naming;
 
     opens cash.sample to javafx.fxml;
     exports cash.sample;

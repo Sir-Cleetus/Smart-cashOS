@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controles">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controls">
    <children>
       <TextField fx:id="Stock_ItemName" layoutX="195.0" layoutY="91.0" prefHeight="26.0" prefWidth="210.0" promptText="What Item would You like To input" />
       <TextField fx:id="Stock_ItemQuanity" layoutX="195.0" layoutY="165.0" prefHeight="26.0" prefWidth="210.0" promptText="How many is being stocked" />

@@ -1,21 +1,28 @@
 package cash.sample;
 
+import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
+
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javax.sql.DataSource;
 import java.io.IOException;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
 
-public class Admin_Controles {
-
+public class Admin_Controls extends BaseControl {
+    public Admin_Controls(DataSource source) {
+        super(source);
+    }
 
     public void Create_Account(ActionEvent w) throws IOException {
 

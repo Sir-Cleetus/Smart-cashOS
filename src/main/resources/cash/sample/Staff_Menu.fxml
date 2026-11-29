@@ -9,6 +9,6 @@
       <Text layoutX="289.0" layoutY="55.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome" />
       <Button fx:id="StartSale" layoutX="252.0" layoutY="94.0" mnemonicParsing="false" onAction="#Start_Sales" prefHeight="48.0" prefWidth="123.0" text="Start Sales" />
       <Button fx:id="Logout" layoutX="252.0" layoutY="167.0" mnemonicParsing="false" onAction="#Logout" prefHeight="48.0" prefWidth="123.0" text="Logout/End Shift" />
-      <Button fx:id="View_Account" layoutX="252.0" layoutY="257.0" mnemonicParsing="false" onAction="#Self_View_Submit" prefHeight="48.0" prefWidth="123.0" text="View Account" />
+      <Button fx:id="View_Account" layoutX="252.0" layoutY="257.0" mnemonicParsing="false" onAction="#selfViewSubmit" prefHeight="48.0" prefWidth="123.0" text="View Account" />
    </children>
 </AnchorPane>

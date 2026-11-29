@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Controls">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.controls.Controls">
    <children>
       <Text layoutX="235.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome" wrappingWidth="50.936767578125" />
       <Text id="User_Name" layoutX="289.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />

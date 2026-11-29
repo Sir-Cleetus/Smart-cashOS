@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Controls">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.controls.Controls">
    <children>
       <Text layoutX="227.0" layoutY="68.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This Item is Age Restricted" wrappingWidth="184.5367431640625" />
       <Text fx:id="itemRestrictedItem" layoutX="93.0" layoutY="151.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="414.0" />

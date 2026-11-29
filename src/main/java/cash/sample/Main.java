@@ -38,6 +38,7 @@ public class Main extends Application {
         Scene scene;
         try {
             scene = new Scene(fxmlLoader.load(), 620, 640);
+            //throw new IOException("We are testing the fail.");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

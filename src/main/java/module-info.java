@@ -8,4 +8,6 @@ module cash.sample {
 
     opens cash.sample to javafx.fxml;
     exports cash.sample;
+    exports cash.sample.controls;
+    opens cash.sample.controls to javafx.fxml;
 }

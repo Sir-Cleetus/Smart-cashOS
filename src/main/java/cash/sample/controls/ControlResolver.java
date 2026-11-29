@@ -1,7 +1,5 @@
 package cash.sample.controls;
 
-import cash.sample.Admin_Controls;
-import cash.sample.Controls;
 import javafx.fxml.FXMLLoader;
 
 import javax.sql.DataSource;

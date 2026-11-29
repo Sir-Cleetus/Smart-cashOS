@@ -1,6 +1,7 @@
-package cash.sample;
+package cash.sample.controls;
 
-import cash.sample.controls.ControlResolver;
+import cash.sample.User;
+import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -75,13 +77,16 @@ public class Controls extends BaseControl {
         try {
             ControlResolver.resolveControl(fxmlLoader, dataSource);
             scene = new Scene(fxmlLoader.load(), 620, 640);
+            Admin_Menu.setTitle("Admin Menu");
+            Admin_Menu.setScene(scene);
+            Admin_Menu.show();
         } catch (IOException w) {
-            throw new RuntimeException(w);
-        }
-        Admin_Menu.setTitle("Admin Menu");
-        Admin_Menu.setScene(scene);
-        Admin_Menu.show();
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void loginSubmit(ActionEvent w) {
@@ -138,7 +143,11 @@ public class Controls extends BaseControl {
                 loginTitle.setText("Account not Found");
             }
         } catch (SQLException | IOException e) {
-            throw new RuntimeException(e);
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
 
     } //when the user begins to login this handles the login
@@ -190,7 +199,11 @@ public class Controls extends BaseControl {
                 itemSaleError.setText("The Item has not been found");
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
@@ -217,7 +230,11 @@ public class Controls extends BaseControl {
 
             Sale_Tracker();
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
@@ -242,7 +259,11 @@ public class Controls extends BaseControl {
                 preparedStatement.close();
             }   
         } catch(Exception e) {
-            System.out.println(e.getMessage());
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
@@ -286,7 +307,11 @@ public class Controls extends BaseControl {
 
             Sales.close();
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
@@ -338,7 +363,11 @@ public class Controls extends BaseControl {
             resultSet.close();
             preparedStatement.close();
         } catch (Exception e) {
-            System.out.println(e.getMessage()); 
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
@@ -384,14 +413,17 @@ public class Controls extends BaseControl {
 
         try {
             scene = new Scene(fxmlLoader.load(), 620, 640);
+            Self_view.setTitle("View Account");
+            Self_view.setScene(scene);
+            Self_view.show();
         } catch (IOException w) {
-            throw new RuntimeException(w);
-        }
-        Self_view.setTitle("View Account");
-        Self_view.setScene(scene);
-        Self_view.show();
-    }
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
+    }
 
     public void updateSelf() { //used to update the self view screen due to the way labels are loaded this is needed
         userHours.setText(Long.toString(currentUser.getHoursWorked()));

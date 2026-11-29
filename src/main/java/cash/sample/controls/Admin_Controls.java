@@ -1,5 +1,7 @@
-package cash.sample;
+package cash.sample.controls;
 
+import cash.sample.Main;
+import cash.sample.User;
 import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

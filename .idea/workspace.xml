@@ -5,31 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4fa400b8-b0fa-4f06-85e3-7b465e76f53a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/ControlResolver.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/abstracts/BaseControl.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/factories/interfaces/DataSourceFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/errorDialogueBox.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/Admin_Controles.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/Admin_Controls.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/Controls.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/Controls.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/AdminPage.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/AdminPage.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_AlertQuanity.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_AlertQuanity.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_DeleteITem.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_DeleteITem.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_Main_Menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_Main_Menu.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_Settings.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_Settings.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_StockAlert.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_StockAlert.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Create_Account.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Create_Account.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Create_Item.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Create_Item.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Item_Sales.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Item_Sales.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/RestrictedItem.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/RestrictedItem.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Sales.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Sales.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Self_View_account.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Self_View_account.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Staff_Login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Staff_Login.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Staff_Menu.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Staff_Menu.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Stock_Item.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Stock_Item.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/View_Account.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/View_Account.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/untitled/src/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,61 +39,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.00024044590891" />
-      <entry key="S2" value="1.1245243685167283" />
-      <entry key="S5" value="1.4346255470897196" />
-      <entry key="S10" value="1.6679152810515472" />
-      <entry key="S30" value="2.8112037441238327" />
-      <entry key="S60" value="5.64909310534969" />
-      <entry key="M2" value="9.8961231496803" />
-      <entry key="M5" value="15.32625812016969" />
-      <entry key="M10" value="23.028071111370586" />
-      <entry key="M15" value="33.71823793183229" />
-      <entry key="M30" value="68.14190378920651" />
-      <entry key="H1" value="124.04545609334598" />
-      <entry key="H2" value="201.80734409377584" />
-      <entry key="H4" value="285.51693636510174" />
-      <entry key="D1" value="411.5729606298594" />
-      <entry key="W1" value="441.6700360747994" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.659940816184645E-104" />
+      <entry key="S2" value="2.6732526578510275E-26" />
+      <entry key="S5" value="8.93423625582661E-11" />
+      <entry key="S10" value="1.336536599948266E-5" />
+      <entry key="S30" value="0.03767901372281123" />
+      <entry key="S60" value="0.2843991826669255" />
+      <entry key="M2" value="1.1555688928875698" />
+      <entry key="M5" value="5.65285719849287" />
+      <entry key="M10" value="13.849331903204098" />
+      <entry key="M15" value="23.840177765066517" />
+      <entry key="M30" value="57.023977061554426" />
+      <entry key="H1" value="113.53244842459291" />
+      <entry key="H2" value="193.38125939283927" />
+      <entry key="H4" value="280.05108707297234" />
+      <entry key="D1" value="411.76072003027974" />
+      <entry key="W1" value="443.39171706605026" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.3305830510870358E-27" />
-      <entry key="MS500" value="4.215104998778958E-6" />
-      <entry key="S2" value="0.04531083852746412" />
-      <entry key="S5" value="0.2900553228906622" />
-      <entry key="S10" value="0.5385683634922716" />
-      <entry key="S30" value="0.8298234202721454" />
-      <entry key="S60" value="1.149655284629945" />
-      <entry key="M2" value="1.9399153762794572" />
-      <entry key="M5" value="3.500093731320077" />
-      <entry key="M10" value="6.702038769414137" />
-      <entry key="M15" value="11.720907596014564" />
-      <entry key="M30" value="28.602526885406014" />
-      <entry key="H1" value="56.347694035318476" />
-      <entry key="H2" value="93.08733312554976" />
-      <entry key="H4" value="129.71722622104122" />
-      <entry key="D1" value="181.1178977749556" />
-      <entry key="W1" value="192.92427301000285" />
+      <entry key="MS100" value="1.0008155155702865" />
+      <entry key="MS500" value="1.248814165283832" />
+      <entry key="S2" value="2.16193525076544" />
+      <entry key="S5" value="3.2617416351422728" />
+      <entry key="S10" value="4.145414536206063" />
+      <entry key="S30" value="5.251518146389624" />
+      <entry key="S60" value="5.978679530220691" />
+      <entry key="M2" value="6.965482768926495" />
+      <entry key="M5" value="8.906950494186532" />
+      <entry key="M10" value="11.965789008520597" />
+      <entry key="M15" value="16.274477782898025" />
+      <entry key="M30" value="31.942008806803372" />
+      <entry key="H1" value="59.587604296779425" />
+      <entry key="H2" value="97.24002974900358" />
+      <entry key="H4" value="135.30608453852548" />
+      <entry key="D1" value="189.31714457324608" />
+      <entry key="W1" value="201.80223514631632" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9448251759633002E-5" />
-      <entry key="MS500" value="0.11446500721419021" />
-      <entry key="S2" value="0.7404253036598631" />
-      <entry key="S5" value="1.5010455387926591" />
-      <entry key="S10" value="2.0761486602963872" />
-      <entry key="S30" value="3.5693095169576887" />
-      <entry key="S60" value="6.7294624920836865" />
-      <entry key="M2" value="11.776830465789308" />
-      <entry key="M5" value="18.78914450548531" />
-      <entry key="M10" value="29.69796964147201" />
-      <entry key="M15" value="45.40429675890397" />
-      <entry key="M30" value="96.70510416566448" />
-      <entry key="H1" value="180.35504478180133" />
-      <entry key="H2" value="294.86276657054816" />
-      <entry key="H4" value="415.2115011750406" />
-      <entry key="D1" value="592.6854547350935" />
-      <entry key="W1" value="634.5934826822521" />
+      <entry key="MS100" value="0.01009650679657728" />
+      <entry key="MS500" value="0.4116502498070476" />
+      <entry key="S2" value="1.3339270155968017" />
+      <entry key="S5" value="2.4448083450179148" />
+      <entry key="S10" value="3.44081869505007" />
+      <entry key="S30" value="4.908470113216137" />
+      <entry key="S60" value="6.03620890708629" />
+      <entry key="M2" value="7.988285094353345" />
+      <entry key="M5" value="14.490484869833294" />
+      <entry key="M10" value="25.76713956254336" />
+      <entry key="M15" value="40.0708272898008" />
+      <entry key="M30" value="88.92345979442212" />
+      <entry key="H1" value="173.08037186041167" />
+      <entry key="H2" value="290.5883091724064" />
+      <entry key="H4" value="415.33374178104117" />
+      <entry key="D1" value="601.0722576175057" />
+      <entry key="W1" value="645.1930938794204" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -130,32 +108,32 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.HelloApplication.executor": "Run",
-    "Application.Main.executor": "Debug",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "refactor/easier-setup-system",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/lewis/Documents/project/Version 0.1/Smart-cashOS/src/main/resources/cash/sample",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Artifacts",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;refactor/error-handling&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/lewis/Documents/project/Version 0.1/Smart-cashOS/src/main/resources/cash/sample&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\lewis\Documents\project\Version 0.1\Smart-cashOS\src\main\resources\cash\sample" />
@@ -268,7 +246,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

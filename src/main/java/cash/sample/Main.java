@@ -1,11 +1,13 @@
 package cash.sample;
 
 
+import cash.sample.builders.AlertBuilder;
 import cash.sample.config.DatabaseConfig;
 import cash.sample.config.DatabaseLoader;
 import cash.sample.controls.ControlResolver;
 import cash.sample.factories.MySqlDataSourceFactory;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -38,14 +40,16 @@ public class Main extends Application {
         Scene scene;
         try {
             scene = new Scene(fxmlLoader.load(), 620, 640);
-            //throw new IOException("We are testing the fail.");
+            Login.setTitle("Staff Login");
+            Login.setScene(scene);
+            Login.show();
         } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        Login.setTitle("Staff Login");
-        Login.setScene(scene);
-        Login.show();
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
         //the actuall login and checker for account is in the controller class for the sake of keeping current track of the User account
     }
 }

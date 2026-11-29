@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controles">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.Admin_Controls">
    <children>
       <Button fx:id="Create_Item_Submit" layoutX="112.0" layoutY="274.0" mnemonicParsing="false" onAction="#Create_Item" prefHeight="57.0" prefWidth="137.0" text="Create" />
       <Button fx:id="Create_Item_Exit" layoutX="328.0" layoutY="274.0" mnemonicParsing="false" onAction="#Back2Menu" prefHeight="57.0" prefWidth="137.0" text="Exit" />

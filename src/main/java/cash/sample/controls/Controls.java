@@ -152,8 +152,7 @@ public class Controls extends BaseControl {
         }
     } //when the user begins to login this handles the login
 
-    public void Start_Sales() throws IOException { //used to put the user into the sales screen
-
+    public void startSales() throws IOException { //used to put the user into the sales screen
         Stage Sales_Tracker = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Item_Sales.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
@@ -161,7 +160,6 @@ public class Controls extends BaseControl {
         Sales_Tracker.setTitle("Hello");
         Sales_Tracker.setScene(scene);
         Sales_Tracker.show();
-
     }
 
     public void ItemSales() throws SQLException, IOException {

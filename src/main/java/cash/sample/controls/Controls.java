@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 public class Controls extends BaseControl {
     public static User currentUser = new User(""); //this is used to track the current users account
@@ -92,8 +93,6 @@ public class Controls extends BaseControl {
     public void loginSubmit(ActionEvent w) {
         //used when the user attempts a login and than handles the login process
         String dataName; //for checking the current database name with the user entered
-        String name = userName.getText(); // takes the name the user entered
-        String password = this.password.getText();
         String dataPass;
 
         //used to add the stats to the current user object so that the users stats arnt overidden
@@ -101,55 +100,56 @@ public class Controls extends BaseControl {
         double dataRevenue;
         String dataRights;
 
+        final String sql = "SELECT * FROM user"; //used to get the database
+
         try (Connection connection = dataSource.getConnection()) {
             Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
-            String sql = "SELECT * FROM user"; //used to get the database
-            Statement statement = connection.prepareStatement(sql);
 
+            PreparedStatement statement = connection.prepareStatement(sql);
             ResultSet resultSet = statement.executeQuery(sql);
 
-            //tbd rework this for the love of god
-            boolean accountFound = false;
-
             while (resultSet.next()) {
-                dataName = resultSet.getString("name");
-                dataPass = resultSet.getString("password");
-                dataRevenue = resultSet.getDouble("Revenue");
+                // getString method can return null on cases (according to its doc)
+                // We want to check for this because if this is null its impossible for login checks. - Stu.
+                dataName = Objects.requireNonNull(resultSet.getString("name"),
+                        "The name result was null.");
 
-                dataHours = resultSet.getDouble("HoursWorked");
-                dataRights = resultSet.getString("Rights");
+                dataPass = Objects.requireNonNull(resultSet.getString("password"),
+                        "The password result was null.");
 
-                if (name.equals(dataName.toLowerCase()) && password.equals(dataPass.toLowerCase())) {
+                if (userName.getText().equals(dataName.toLowerCase()) && this.password.getText().equals(dataPass.toLowerCase())) {
+                    // Checking data rights for the same null problem. - Stu
+                    dataRights = Objects.requireNonNull(resultSet.getString("Rights"), "Data rights result was null.");
+
                     startShift = System.currentTimeMillis();
                     currentUser.setName(dataName.toLowerCase());
-                    currentUser.setHoursWorked((long) dataHours);
 
+                    dataRevenue = resultSet.getDouble("Revenue");
+                    dataHours = resultSet.getDouble("HoursWorked");
+
+                    currentUser.setHoursWorked((long) dataHours);
                     currentUser.setGrossEarning((long) dataRevenue);
+
                     currentUser.setUser_Rights(dataRights);
-                    accountFound = true;
 
                     if (currentUser.getUser_Rights().equals("Admin")) {
                         adminStart();
                         User_Login.close();
-
                     } else {
                         employeeStart();
                         User_Login.close();
                     }
+                } else {
+                    loginTitle.setText("Account not Found");
                 }
             }
-
-            if (!accountFound) {
-                loginTitle.setText("Account not Found");
-            }
-        } catch (SQLException | IOException e) {
+        } catch (SQLException | IOException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
         }
-
     } //when the user begins to login this handles the login
 
     public void Start_Sales() throws IOException { //used to put the user into the sales screen
@@ -317,7 +317,7 @@ public class Controls extends BaseControl {
 
     public void employeeStart() throws IOException { //this is the start of the gui for the staff menu
         Stage Staff_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Staff_Menu.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene = new Scene(fxmlLoader.load(), 620, 640);
         Staff_Menu.setTitle("Hello");

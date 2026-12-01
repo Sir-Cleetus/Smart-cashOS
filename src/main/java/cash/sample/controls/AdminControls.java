@@ -65,6 +65,15 @@ public class AdminControls extends BaseControl {
     @FXML
     Text stockItemError;
 
+    @FXML
+    TextField alertName;
+
+    @FXML
+    TextField alertQuantity;
+
+    @FXML
+    Text adminSettingsError;
+
     public AdminControls(DataSource source) {
         super(source);
     }
@@ -282,49 +291,41 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    @FXML
-    TextField Alert_Name;
-    @FXML
-    TextField Alert_Quanity;
-    @FXML
-    Text Admin_SettingsError;
+    public void alertQuantitySubmit() { //creates the alert for the user in the item schema
+        String itemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
 
-    public void Alert_Qaunity_Submit() throws SQLException { //creates the alert for the user in the item schema
+        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-        Connection connection = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-        try {
-            String ItemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
-            int itemamount2 = Integer.parseInt(ItemAmount);
-//            String sql = "INSERT into alertitems (Name,AlertValue) " +
-//                    "VALUES (?,?)";
-
-            String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-            preparedStatement.setString(1, StockAlert_ItemName.getText());
-            preparedStatement.setInt(2, itemamount2);
+            int itemAmountTwo = Integer.parseInt(itemAmount);
 
+            /*String sql = "INSERT into alertitems (Name,AlertValue) " +
+                    "VALUES (?,?)";*/
+
+            preparedStatement.setString(1, StockAlert_ItemName.getText());
+            preparedStatement.setInt(2, itemAmountTwo);
 
             int affectedRows = preparedStatement.executeUpdate();
+
             preparedStatement.close();
+
             if (affectedRows > 0) {
-                Stock_ItemError.setText("Stock alert Added");
+                stockItemError.setText("Stock alert added.");
             } else {
-                Stock_ItemError.setText("Item already exsists");
+                stockItemError.setText("Item already exists.");
             }
         } catch (NumberFormatException e) {
-            Stock_ItemError.setText("Pleas enter a number");
+            stockItemError.setText("Pleas enter a number");
+        } catch (SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
-
 
     @FXML
     Text StockAlert_Error;

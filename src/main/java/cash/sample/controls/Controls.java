@@ -444,7 +444,6 @@ public class Controls extends BaseControl {
 
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Self_View_account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene;
 
         try {

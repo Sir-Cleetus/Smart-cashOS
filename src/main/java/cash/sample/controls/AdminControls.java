@@ -401,29 +401,44 @@ public class AdminControls extends BaseControl {
             CreateItem.setTitle("Creation Item");
             CreateItem.setScene(scene);
             CreateItem.show();
-        } catch (IOException e) {
+        } catch (IOException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(e.getMessage());
+            alertBuilder.setAlertContentText(w.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
         }
     }
 
-    public void create_QuanityAlert(ActionEvent e) throws IOException {
+    public void createQuantityAlert(ActionEvent e) throws IOException {
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch (IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
-
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_StockAlert.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void CreateItem_Menu(ActionEvent event) throws IOException {

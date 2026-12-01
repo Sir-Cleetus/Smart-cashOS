@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.Objects;
 
 public class Controls extends BaseControl {
@@ -162,41 +163,41 @@ public class Controls extends BaseControl {
         Sales_Tracker.show();
     }
 
-    public void ItemSales() throws SQLException, IOException {
+    public void itemSales() {
         String Current_Item;
         Current_Item = itemAdd.getText().toLowerCase();
-
-        String sql = "SELECT * FROM items ";
+        final String sql = "SELECT * FROM items ";
 
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
             ResultSet resultSet = preparedStatement.executeQuery(sql);
 
-            boolean ItemFound = false;
-
             while (resultSet.next()) {
-                String data_Item = resultSet.getString("Name");
+                String data_Item = Objects.requireNonNull(resultSet.getString("Name"),
+                        "Name cannot be null.");
+
+                Objects.requireNonNull(resultSet.getString("price"), "Price cannot be null.");
+
                 double data_Price = Double.parseDouble(resultSet.getString("Price"));
-                int Restricted = resultSet.getInt("Restricted");
 
-                if (Current_Item.equals(data_Item.toLowerCase())) {
-                    if (Restricted == 1) {
-                        createItemRestrictedPage();
+                // Can't find the table in the database, so I omitted it. - Stu
+                //int Restricted = resultSet.getInt("Restricted");
 
-                    }
+                if (Current_Item.equalsIgnoreCase(data_Item)) {
+                    // Omitted due to the omitted Restricted value. - Stu
+                    /*if (Restricted == 1) {
+                      *  createItemRestrictedPage();
+                    }*/
 
                     items.add(data_Item);
                     price.add(data_Price);
                     itemSaleError.setText("Added Item");
-
-                    ItemFound = true;
+                    return;
                 }
             }
-            if (!ItemFound) {
-                itemSaleError.setText("The Item has not been found");
-            }
-        } catch (Exception e) {
+            itemSaleError.setText("The Item has not been found");
+            // NOTE: IOException should be placed within the catch if Restricted table is added to database. - Stu
+        } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 

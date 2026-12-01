@@ -70,7 +70,7 @@ public class Controls extends BaseControl {
         super(source);
     }
 
-    public void Admin(ActionEvent e) { //used to load the admin menu
+    public void getAdminMenu(ActionEvent e) { //used to load the getAdminMenu menu
         Stage Admin_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
 
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("AdminPage.fxml"));

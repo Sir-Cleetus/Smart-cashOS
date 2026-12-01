@@ -714,7 +714,7 @@ public class CharsetTest extends BaseTestCase {
     }
 
     /**
-     * Tests if the driver configures character sets correctly for 4.1.x servers. Requires that the 'admin connection' is configured, as this test needs to
+     * Tests if the driver configures character sets correctly for 4.1.x servers. Requires that the 'getAdminMenu connection' is configured, as this test needs to
      * create/drop databases.
      *
      * @throws Exception

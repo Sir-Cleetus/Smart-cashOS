@@ -93,7 +93,7 @@ public class XProtocolTest extends InternalXBaseTestCase {
     }
 
     /**
-     * Test the create/drop collection admin commands.
+     * Test the create/drop collection getAdminMenu commands.
      */
     @Test
     public void testCreateAndDropCollection() {

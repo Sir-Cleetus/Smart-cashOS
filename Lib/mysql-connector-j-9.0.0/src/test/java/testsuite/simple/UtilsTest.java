@@ -73,7 +73,7 @@ public class UtilsTest extends BaseTestCase {
         assertTrue(Util.isJdbcPackage("javax.sql"));
         assertTrue(Util.isJdbcPackage("javax.sql.rowset"));
         assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc"));
-        assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc.admin"));
+        assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc.getAdminMenu"));
         assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc.exceptions"));
         assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc.ha"));
         assertTrue(Util.isJdbcPackage("com.mysql.cj.jdbc.interceptors"));

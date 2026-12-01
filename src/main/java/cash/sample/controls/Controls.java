@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
+import java.util.logging.Logger;
 
 public class Controls extends BaseControl {
     public static User currentUser = new User(""); //this is used to track the current users account
@@ -69,7 +71,7 @@ public class Controls extends BaseControl {
         super(source);
     }
 
-    public void Admin(ActionEvent e) { //used to load the admin menu
+    public void getAdminMenu(ActionEvent e) { //used to load the getAdminMenu menu
         Stage Admin_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
 
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("AdminPage.fxml"));
@@ -92,8 +94,6 @@ public class Controls extends BaseControl {
     public void loginSubmit(ActionEvent w) {
         //used when the user attempts a login and than handles the login process
         String dataName; //for checking the current database name with the user entered
-        String name = userName.getText(); // takes the name the user entered
-        String password = this.password.getText();
         String dataPass;
 
         //used to add the stats to the current user object so that the users stats arnt overidden
@@ -101,104 +101,112 @@ public class Controls extends BaseControl {
         double dataRevenue;
         String dataRights;
 
+        final String sql = "SELECT * FROM user"; //used to get the database
+
         try (Connection connection = dataSource.getConnection()) {
             Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
-            String sql = "SELECT * FROM user"; //used to get the database
-            Statement statement = connection.prepareStatement(sql);
 
+            PreparedStatement statement = connection.prepareStatement(sql);
             ResultSet resultSet = statement.executeQuery(sql);
 
-            //tbd rework this for the love of god
-            boolean accountFound = false;
-
             while (resultSet.next()) {
-                dataName = resultSet.getString("name");
-                dataPass = resultSet.getString("password");
-                dataRevenue = resultSet.getDouble("Revenue");
+                // getString method can return null on cases (according to its doc)
+                // We want to check for this because if this is null its impossible for login checks. - Stu.
+                dataName = Objects.requireNonNull(resultSet.getString("name"),
+                        "The name result was null.");
 
-                dataHours = resultSet.getDouble("HoursWorked");
-                dataRights = resultSet.getString("Rights");
+                dataPass = Objects.requireNonNull(resultSet.getString("password"),
+                        "The password result was null.");
 
-                if (name.equals(dataName.toLowerCase()) && password.equals(dataPass.toLowerCase())) {
+                if (userName.getText().equals(dataName.toLowerCase()) && this.password.getText().equals(dataPass.toLowerCase())) {
+                    // Checking data rights for the same null problem. - Stu
+                    dataRights = Objects.requireNonNull(resultSet.getString("Rights"), "Data rights result was null.");
+
                     startShift = System.currentTimeMillis();
                     currentUser.setName(dataName.toLowerCase());
-                    currentUser.setHoursWorked((long) dataHours);
 
+                    dataRevenue = resultSet.getDouble("Revenue");
+                    dataHours = resultSet.getDouble("HoursWorked");
+
+                    currentUser.setHoursWorked((long) dataHours);
                     currentUser.setGrossEarning((long) dataRevenue);
+
                     currentUser.setUser_Rights(dataRights);
-                    accountFound = true;
 
                     if (currentUser.getUser_Rights().equals("Admin")) {
                         adminStart();
                         User_Login.close();
-
                     } else {
                         employeeStart();
                         User_Login.close();
                     }
+                } else {
+                    loginTitle.setText("Account not Found");
                 }
             }
-
-            if (!accountFound) {
-                loginTitle.setText("Account not Found");
-            }
-        } catch (SQLException | IOException e) {
+        } catch (SQLException | IOException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
         }
-
     } //when the user begins to login this handles the login
 
-    public void Start_Sales() throws IOException { //used to put the user into the sales screen
-
+    public void startSales() { //used to put the user into the sales screen
         Stage Sales_Tracker = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Item_Sales.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Sales_Tracker.setTitle("Hello");
-        Sales_Tracker.setScene(scene);
-        Sales_Tracker.show();
 
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Sales_Tracker.setTitle("Hello");
+            Sales_Tracker.setScene(scene);
+            Sales_Tracker.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void ItemSales() throws SQLException, IOException {
+    public void itemSales() {
         String Current_Item;
         Current_Item = itemAdd.getText().toLowerCase();
-
-        String sql = "SELECT * FROM items ";
+        final String sql = "SELECT * FROM items ";
 
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
             ResultSet resultSet = preparedStatement.executeQuery(sql);
 
-            boolean ItemFound = false;
-
             while (resultSet.next()) {
-                String data_Item = resultSet.getString("Name");
+                String data_Item = Objects.requireNonNull(resultSet.getString("Name"),
+                        "Name cannot be null.");
+
+                Objects.requireNonNull(resultSet.getString("price"), "Price cannot be null.");
+
                 double data_Price = Double.parseDouble(resultSet.getString("Price"));
-                int Restricted = resultSet.getInt("Restricted");
 
-                if (Current_Item.equals(data_Item.toLowerCase())) {
-                    if (Restricted == 1) {
-                        createItemRestrictedPage();
+                // Can't find the table in the database, so I omitted it. - Stu
+                //int Restricted = resultSet.getInt("Restricted");
 
-                    }
+                if (Current_Item.equalsIgnoreCase(data_Item)) {
+                    // Omitted due to the omitted Restricted value. - Stu
+                    /*if (Restricted == 1) {
+                      *  createItemRestrictedPage();
+                    }*/
 
                     items.add(data_Item);
                     price.add(data_Price);
                     itemSaleError.setText("Added Item");
-
-                    ItemFound = true;
+                    return;
                 }
             }
-            if (!ItemFound) {
-                itemSaleError.setText("The Item has not been found");
-            }
-        } catch (Exception e) {
+            itemSaleError.setText("The Item has not been found");
+            // NOTE: IOException should be placed within the catch if Restricted table is added to database. - Stu
+        } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -207,29 +215,33 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void ItemSaleEnd() throws SQLException {
+    public void itemSaleEnd() {
         String CurrentItem;
         double SaleWorth = 0;
 
+        /* The statement originally included: Quantity = Quantity - 1 WHERE Name=?
+         * However, there isn't anything called quantity in the database I grabbed.
+         * So it's been omitted for now. -Stu
+         */
+        final String Updatesql =
+                "Update items SET Sales_Ammount= Sales_Ammount + 1";
+
         try(Connection connection = dataSource.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(Updatesql);
+
             for (int i = 0; i < items.size(); i++) {
                 CurrentItem = items.get(i);
 
-                String Updatesql = "Update items SET Sales_Ammount= Sales_Ammount + 1,Quantity = Quantity - 1 WHERE Name=?";
-                PreparedStatement preparedStatement = connection.prepareStatement(Updatesql);
-                preparedStatement.setString(1, CurrentItem);
-
+                // Commented because of the modified update string. -Stu
+                //preparedStatement.setString(1, CurrentItem);
                 preparedStatement.executeUpdate();
-
                 SaleWorth = SaleWorth + price.get(i);
-
             }
-            connection.close();
+
             currentUser.setGrossEarning(currentUser.getGrossEarning() + SaleWorth);
             itemSaleError.setText("Sale Succeeded.");
-
-            Sale_Tracker();
-        } catch (Exception e) {
+            saleTracker();
+        } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -238,27 +250,33 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void Sale_Tracker() throws SQLException { //used to get the date of the sales and add them to the sales database
+    public void saleTracker()  { //used to get the date of the sales and add them to the sales database
+        //used to create a date format and get the dates only  used here so no need for global
+        DateTimeFormatter Time = DateTimeFormatter.ofPattern("HH:mm:ss");
+        DateTimeFormatter date = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        final String sql = "INSERT into Sales (idSales,Name,Date,Time) " +
+                "VALUES (?,?,?,?)";
 
         try(Connection connection = dataSource.getConnection()) {
-            String sql = "INSERT into Sales (Name,Date,Time) " +
-                    "VALUES (?,?,?)";
-            
-            //used to create a date format and get the dates only  used here so no need for global
-            DateTimeFormatter Time = DateTimeFormatter.ofPattern("HH:mm:ss");
-            DateTimeFormatter date = DateTimeFormatter.ofPattern("dd:MM:yyyy");
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             for (String item : items) {
-                PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
-                preparedStatement.setString(1, item);
-                preparedStatement.setString(2, String.format(LocalDate.now().format(date)));
-                preparedStatement.setString(3, String.format(LocalTime.now().format(Time)));
+                /* The database configuration suggests an id should be provided when a sale goes through.
+                 * However, there is no assigned value for an ID in the original insert, nor an autoincrement.
+                 * Given that it's using an INT for an id, I'm simply running a random number implementation.
+                 * It will collide at some point with pre-existing records.
+                 * However, I don't want to change the general structure of the database without review.
+                 * This fork is simply just hitting any bugs and clearing out the GitHub issues. -Stu
+                 */
+                preparedStatement.setString(1, String.valueOf((int)(Math.random() * 1001)));
+                preparedStatement.setString(2, item);
+                preparedStatement.setString(3, String.format(LocalDate.now().format(date)));
+                preparedStatement.setString(4, String.format(LocalTime.now().format(Time)));
 
                 preparedStatement.executeUpdate();
-                preparedStatement.close();
             }   
-        } catch(Exception e) {
+        } catch(SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -269,7 +287,7 @@ public class Controls extends BaseControl {
 
     public void submitSales() { //this is used when a user sumbits a sale in here to make it repitible
         System.out.println(currentUser.getGrossEarning());
-        
+
         double Sale = Double.parseDouble(saleValue.getText());
 
         currentUser.setGrossEarning(Sale + currentUser.getGrossEarning());
@@ -315,14 +333,23 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void employeeStart() throws IOException { //this is the start of the gui for the staff menu
+    public void employeeStart() { //this is the start of the gui for the staff menu
         Stage Staff_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Staff_Menu.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Staff_Menu.setTitle("Hello");
-        Staff_Menu.setScene(scene);
-        Staff_Menu.show();
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Staff_Menu.setTitle("Hello");
+            Staff_Menu.setScene(scene);
+            Staff_Menu.show();
+        } catch(IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void adminStart() throws IOException, SQLException { //this is the start of the gui and login menu
@@ -400,14 +427,22 @@ public class Controls extends BaseControl {
 
     public void Logout(ActionEvent e) { //lets the user logout
         Stage Main_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Main_Menu.close();
+
+        try{
+            Main_Menu.close();
+        } catch (IllegalStateException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void selfViewSubmit() { //allows the user to view their own account doesnt use the databse as we have their stats in current user
         Stage Self_view = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Self_View_account.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene;
 

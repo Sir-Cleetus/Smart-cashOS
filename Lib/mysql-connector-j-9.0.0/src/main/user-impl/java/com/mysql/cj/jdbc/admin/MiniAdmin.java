@@ -30,7 +30,7 @@ import com.mysql.cj.jdbc.JdbcConnection;
 import com.mysql.cj.jdbc.exceptions.SQLError;
 
 /**
- * Utility functions for admin functionality from Java.
+ * Utility functions for getAdminMenu functionality from Java.
  */
 public class MiniAdmin {
 

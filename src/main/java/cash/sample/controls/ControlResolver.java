@@ -11,8 +11,8 @@ public final class ControlResolver {
                 return new Controls(source);
             }
 
-            if(classType == Admin_Controls.class) {
-                return new Admin_Controls(source);
+            if(classType == AdminControls.class) {
+                return new AdminControls(source);
             }
 
             throw new IllegalArgumentException("Unknown control.");

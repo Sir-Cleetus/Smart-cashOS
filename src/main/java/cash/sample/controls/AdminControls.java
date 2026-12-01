@@ -2,47 +2,59 @@ package cash.sample.controls;
 
 import cash.sample.Main;
 import cash.sample.User;
+import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
-
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
 import javax.sql.DataSource;
 import java.io.IOException;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
 
-public class Admin_Controls extends BaseControl {
-    public Admin_Controls(DataSource source) {
+public class AdminControls extends BaseControl {
+    public AdminControls(DataSource source) {
         super(source);
     }
 
-    public void Create_Account(ActionEvent w) throws IOException {
-
-
+    public void createAccount(ActionEvent w) {
         Stage Current = (Stage) ((Node) w.getSource()).getScene().getWindow(); //for getting the main menu stage
 
-        Current.close(); //closes the main menu stage
+        try {
+            Current.close(); //closes the main menu stage
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage Stage_Account_Creation = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createAccount.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Create_Account.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Account_Creation.setTitle("Account Creation!");
-        Stage_Account_Creation.setScene(scene);
-        Stage_Account_Creation.show();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Account_Creation.setTitle("Account Creation!");
+            Stage_Account_Creation.setScene(scene);
+            Stage_Account_Creation.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     //the below get a text field to get user input from the Create Account GUI
@@ -60,7 +72,7 @@ public class Admin_Controls extends BaseControl {
     private TextField Pass_Check;
 
     public void Submit_create(ActionEvent w) throws IOException { //creates new account
-//        User.Create_Account(Enter_Name.getText());
+//        User.createAccount(Enter_Name.getText());
 
         try {
 
@@ -336,6 +348,7 @@ public class Admin_Controls extends BaseControl {
     TextField Alert_Quanity;
     @FXML
     Text Admin_SettingsError;
+
     public void Alert_Qaunity_Submit() throws SQLException { //creates the alert for the user in the item schema
 
         Connection connection = DriverManager.getConnection(
@@ -368,9 +381,6 @@ public class Admin_Controls extends BaseControl {
         } catch (NumberFormatException e) {
             Stock_ItemError.setText("Pleas enter a number");
         }
-
-
-
 
 
     }
@@ -425,7 +435,6 @@ public class Admin_Controls extends BaseControl {
         } catch (NumberFormatException e) {
             Stock_ItemError.setText("Pleas enter a number");
         }
-
 
 
     }
@@ -554,10 +563,6 @@ public class Admin_Controls extends BaseControl {
     }
 
 
-
-
-
-
     public void Create_SettingsMenu(ActionEvent e) throws IOException {
         Stage Stage_Admin_Menu = new Stage();
 
@@ -571,8 +576,6 @@ public class Admin_Controls extends BaseControl {
         Current.close();
 
     }
-
-
 
 
 }

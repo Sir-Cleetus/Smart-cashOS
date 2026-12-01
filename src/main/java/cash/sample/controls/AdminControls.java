@@ -379,21 +379,35 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    public void createSettings_Menu(ActionEvent e) throws IOException {
-
+    public void createSettingsMenu(ActionEvent e)  {
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch (IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
-
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Settings.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try{
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void create_QuanityAlert(ActionEvent e) throws IOException {

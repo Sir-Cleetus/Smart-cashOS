@@ -22,6 +22,20 @@ import java.math.RoundingMode;
 import java.sql.*;
 
 public class AdminControls extends BaseControl {
+    //the below get a text field to get user input from the Create Account GUI
+    @FXML
+    private TextField enterName;
+
+    @FXML
+    private Text createAccountTitle;
+
+    @FXML
+    private TextField password;
+    @FXML
+    private CheckBox adminCheck;
+    @FXML
+    private TextField passCheck;
+
     public AdminControls(DataSource source) {
         super(source);
     }
@@ -57,74 +71,40 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    //the below get a text field to get user input from the Create Account GUI
-    @FXML
-    private TextField Enter_Name;
+    public void submitCreate(ActionEvent w) throws IOException { //creates new account
+        //        User.createAccount(Enter_Name.getText());
 
-    @FXML
-    private Text CreateAccountTitle;
+        try(Connection connection = dataSource.getConnection()) {
+            String password = this.password.getText();
+            String userRights = "Staff";
 
-    @FXML
-    private TextField Password;
-    @FXML
-    private CheckBox Admin_Check;
-    @FXML
-    private TextField Pass_Check;
-
-    public void Submit_create(ActionEvent w) throws IOException { //creates new account
-//        User.createAccount(Enter_Name.getText());
-
-        try {
-
-
-            Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
-
-            //used to covert text boxes to string
-
-            String name = Enter_Name.getText();
-            String password = Password.getText();
-            String User_Rights = "Staff";
-            boolean Admin = Admin_Check.isSelected();
-            String Passcheck = Pass_Check.getText();
-
-            if (Admin) { //used to check if the password was entered multiple times
-                User_Rights = "Admin";
+            if (adminCheck.isSelected()) { //used to check if the password was entered multiple times
+                userRights = "Admin";
             }
 
-            if (!Passcheck.equals(password)) {
-                CreateAccountTitle.setText("Password Is incorrect");
+            if (!this.passCheck.getText().equals(password)) {
+                createAccountTitle.setText("Password Is incorrect");
             } else {
-
-
-                String insert = "INSERT INTO USER  (name, password, Rights)" + //inserts the new account into the databse
+                final String insert = "INSERT INTO USER  (name, password, Rights)" + //inserts the new account into the databse
                         "VALUES (?, ?, ?)";
 
-
                 PreparedStatement preparedStatement = connection.prepareStatement(insert);
-                preparedStatement.setString(1, name.toLowerCase());
+                preparedStatement.setString(1, enterName.getText().toLowerCase());
                 preparedStatement.setString(2, password.toLowerCase());
-                preparedStatement.setString(3, User_Rights);
-
+                preparedStatement.setString(3, userRights);
 
                 preparedStatement.executeUpdate();
                 preparedStatement.close();
-
-
                 Back2Menu(w);
             }
-
-
         } catch (SQLException e) {
-            System.out.println("Error");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
-
 
     @FXML
     TextField Create_Item_ItemName;

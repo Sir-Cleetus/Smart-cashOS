@@ -275,6 +275,7 @@ public class Controls extends BaseControl {
                 preparedStatement.setString(4, String.format(LocalTime.now().format(Time)));
 
                 preparedStatement.executeUpdate();
+                preparedStatement.close();
             }   
         } catch(SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();

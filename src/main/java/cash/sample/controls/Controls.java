@@ -333,14 +333,23 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void employeeStart() throws IOException { //this is the start of the gui for the staff menu
+    public void employeeStart() { //this is the start of the gui for the staff menu
         Stage Staff_Menu = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Staff_Menu.setTitle("Hello");
-        Staff_Menu.setScene(scene);
-        Staff_Menu.show();
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Staff_Menu.setTitle("Hello");
+            Staff_Menu.setScene(scene);
+            Staff_Menu.show();
+        } catch(IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void adminStart() throws IOException, SQLException { //this is the start of the gui and login menu

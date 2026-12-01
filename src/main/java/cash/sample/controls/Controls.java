@@ -25,6 +25,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 public class Controls extends BaseControl {
     public static User currentUser = new User(""); //this is used to track the current users account
@@ -152,14 +153,23 @@ public class Controls extends BaseControl {
         }
     } //when the user begins to login this handles the login
 
-    public void startSales() throws IOException { //used to put the user into the sales screen
+    public void startSales() { //used to put the user into the sales screen
         Stage Sales_Tracker = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Item_Sales.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Sales_Tracker.setTitle("Hello");
-        Sales_Tracker.setScene(scene);
-        Sales_Tracker.show();
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Sales_Tracker.setTitle("Hello");
+            Sales_Tracker.setScene(scene);
+            Sales_Tracker.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void itemSales() {
@@ -277,7 +287,7 @@ public class Controls extends BaseControl {
 
     public void submitSales() { //this is used when a user sumbits a sale in here to make it repitible
         System.out.println(currentUser.getGrossEarning());
-        
+
         double Sale = Double.parseDouble(saleValue.getText());
 
         currentUser.setGrossEarning(Sale + currentUser.getGrossEarning());

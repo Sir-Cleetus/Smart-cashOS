@@ -31,10 +31,24 @@ public class AdminControls extends BaseControl {
 
     @FXML
     private TextField password;
+
     @FXML
     private CheckBox adminCheck;
+
     @FXML
     private TextField passCheck;
+
+    @FXML
+    TextField createItemItemName;
+
+    @FXML
+    TextField createItemItemPrice;
+
+    @FXML
+    Text createItemError;
+
+    @FXML
+    CheckBox createItemRestricted;
 
     public AdminControls(DataSource source) {
         super(source);
@@ -106,81 +120,44 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    @FXML
-    TextField Create_Item_ItemName;
+    public void createItem() { //used to create items in the item table
+        final String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
+                "VALUES (?, ?, ?)";
 
-    @FXML
-    TextField Create_Item_ItemPrice;
+        String itemName = createItemItemName.getText();
 
-    @FXML
-    Text Create_Item_Error;
+        BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
+        BigDecimal itemPriceRounder;
 
-    @FXML
-    CheckBox Create_Item_Restricted;
+        try(Connection connection = dataSource.getConnection()) {
+            itemPriceRounder = itemPrice.setScale(1, RoundingMode.FLOOR);
+            Double price = itemPriceRounder.doubleValue();// this is used to round
 
-    public void Create_Item() { //used to create items in the item table
-
-
-        try {
-
-
-            String Item_Name = Create_Item_ItemName.getText();
-
-            BigDecimal Item_Price = new BigDecimal(Create_Item_ItemPrice.getText());
-            BigDecimal Item_Price_Rounder;
-
-
-            Item_Price_Rounder = Item_Price.setScale(1, RoundingMode.FLOOR);  // this is used to round
-
-            Double price = Item_Price_Rounder.doubleValue();
-
-
-            System.out.println(Item_Price_Rounder);
+            System.out.println(itemPriceRounder);
             System.out.println(price);
 
-            int restricted;
-
-            if (Create_Item_Restricted.isSelected()) {
-                restricted = 1;
-            } else {
-                restricted = 0;
-            }
-
-
-            Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
-
-
-            String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
-                    "VALUES (?, ?, ?)";
-
+            int restricted = createItemRestricted.isSelected() ? 1 : 0;
 
             PreparedStatement preparedStatement = connection.prepareStatement(insert);
 
-            preparedStatement.setString(1, Item_Name);
+            preparedStatement.setString(1, itemName);
             preparedStatement.setDouble(2, price);
             preparedStatement.setInt(3, restricted);
-
 
             preparedStatement.executeUpdate();
             preparedStatement.close();
 
-            Create_Item_Error.setText("Item Created");
+            createItemError.setText("Item Created");
+        } catch (SQLException | ArithmeticException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-
-        } catch (NumberFormatException q) {
-            Create_Item_Error.setText("Please enter a Number");
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        } catch (NumberFormatException e) {
+            createItemError.setText("Please enter a Number");
         }
-
-
     }
-
 
     @FXML
     TextField Delete_ItemText;
@@ -461,7 +438,7 @@ public class AdminControls extends BaseControl {
         Stage CreateItem = new Stage();
 
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Create_Item.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createItem.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 620, 640);
         CreateItem.setTitle("Creation Item");
         CreateItem.setScene(scene);

@@ -427,7 +427,16 @@ public class Controls extends BaseControl {
 
     public void Logout(ActionEvent e) { //lets the user logout
         Stage Main_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Main_Menu.close();
+
+        try{
+            Main_Menu.close();
+        } catch (IllegalStateException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void selfViewSubmit() { //allows the user to view their own account doesnt use the databse as we have their stats in current user

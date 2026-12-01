@@ -166,7 +166,7 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    public void deleteItem() throws SQLException { //deletes an Item
+    public void deleteItem() { //deletes an Item
         final String sql = "DELETE FROM items WHERE Name =  ?";
 
         try(Connection connection = dataSource.getConnection()) {
@@ -194,14 +194,24 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    public void View_Account() throws IOException {
+    public void viewAccount() {
         Stage Stage_Admin_Login = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("View_Account.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Login.setTitle("Hello!");
-        Stage_Admin_Login.setScene(scene);
-        Stage_Admin_Login.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Login.setTitle("Hello!");
+            Stage_Admin_Login.setScene(scene);
+            Stage_Admin_Login.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
 

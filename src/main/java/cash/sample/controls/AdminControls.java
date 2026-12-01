@@ -74,6 +74,15 @@ public class AdminControls extends BaseControl {
     @FXML
     Text adminSettingsError;
 
+    @FXML
+    Text stockAlertError;
+
+    @FXML
+    TextField stockAlertItemName;
+
+    @FXML
+    TextField stockAlertItemAmount;
+
     public AdminControls(DataSource source) {
         super(source);
     }
@@ -292,7 +301,7 @@ public class AdminControls extends BaseControl {
     }
 
     public void alertQuantitySubmit() { //creates the alert for the user in the item schema
-        String itemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
+        String itemAmount = stockAlertItemAmount.getText().toLowerCase();
 
         final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
@@ -304,7 +313,7 @@ public class AdminControls extends BaseControl {
             /*String sql = "INSERT into alertitems (Name,AlertValue) " +
                     "VALUES (?,?)";*/
 
-            preparedStatement.setString(1, StockAlert_ItemName.getText());
+            preparedStatement.setString(1, stockAlertItemName.getText());
             preparedStatement.setInt(2, itemAmountTwo);
 
             int affectedRows = preparedStatement.executeUpdate();
@@ -327,57 +336,47 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    @FXML
-    Text StockAlert_Error;
-    @FXML
-    TextField StockAlert_ItemName;
-    @FXML
-    TextField StockAlert_ItemAmmount;
+    public void stockAlertSubmit() {
+        String itemName = stockAlertItemName.getText().toLowerCase();
+        String ItemAmount = stockAlertItemAmount.getText().toLowerCase();
+        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-    public void StockAlert_Submit() throws SQLException {
-        String ItemName = StockAlert_ItemName.getText().toLowerCase();
-        String ItemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
-        int itemamount2 = Integer.parseInt(ItemAmount);
-
-        Connection connection = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-
-//tbd add check to see if item exsists
-
-
-        try {
-//            String sql = "INSERT into alertitems (Name,AlertValue) " +
-//                    "VALUES (?,?)";
-
-            String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()){
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-            preparedStatement.setString(2, StockAlert_ItemName.getText().toLowerCase());
-            preparedStatement.setInt(1, itemamount2);
+            int itemAmountTwo = Integer.parseInt(ItemAmount);
 
+            //tbd add check to see if item exsists
+
+            /*String sql = "INSERT into alertitems (Name,AlertValue) " +
+                    "VALUES (?,?)";*/
+
+            preparedStatement.setString(2, stockAlertItemName.getText().toLowerCase());
+            preparedStatement.setInt(1, itemAmountTwo);
 
             int affectedRows = preparedStatement.executeUpdate();
+
             if (affectedRows > 0) {
-                Stock_ItemError.setText("Stock alert Added");
-                preparedStatement.close();
-                connection.close();
+                stockItemError.setText("Stock alert Added");
 
             } else {
-                Stock_ItemError.setText("Item Not found");
-                preparedStatement.close();
-                connection.close();
-
+                stockItemError.setText("Item Not found");
             }
+
+            preparedStatement.close();
+        } catch (SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         } catch (NumberFormatException e) {
-            Stock_ItemError.setText("Pleas enter a number");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText("The number provided was not valid.");
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
 
     public void createSettings_Menu(ActionEvent e) throws IOException {

@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
-import java.util.Objects;
 
 public class AdminControls extends BaseControl {
     //the below get a text field to get user input from the Create Account GUI
@@ -56,6 +55,15 @@ public class AdminControls extends BaseControl {
 
     @FXML
     Text deleteItemError;
+
+    @FXML
+    TextField stockItemQuantity;
+
+    @FXML
+    TextField stockItemName;
+
+    @FXML
+    Text stockItemError;
 
     public AdminControls(DataSource source) {
         super(source);
@@ -216,7 +224,7 @@ public class AdminControls extends BaseControl {
 
     public void Submit_View() { //submits the user request to view
         User user = new User("");
-        
+
         final String sql = "SELECT * FROM user";
 
         String name = enterName.getText();
@@ -247,48 +255,31 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    @FXML
-    TextField Stock_ItemQuanity;
-    @FXML
-    TextField Stock_ItemName;
-    @FXML
-    Text Stock_ItemError;
+    public void stockItemSubmit() { //this is the Handling function for submiting Stocking of an Item
+        String Item_Name = stockItemName.getText().toLowerCase();
+        final String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
 
-    public void Stock_Item_Submit() { //this is the Handling function for submiting Stocking of an Item
-        try {
-            String Item_Name = Stock_ItemName.getText().toLowerCase();
-            int Stock_Quantity = Integer.parseInt(Stock_ItemQuanity.getText());
-
-            Connection connection = DriverManager.getConnection(
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
-            String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(Sql);
+
+            int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
 
             System.out.println(Stock_Quantity);
 
             preparedStatement.setInt(1, Stock_Quantity);
             preparedStatement.setString(2, Item_Name);
 
-            Stock_ItemError.setText("Item Stocked");
+            stockItemError.setText("Item Stocked");
 
             preparedStatement.executeUpdate();
-
             preparedStatement.close();
-
-
         } catch (NumberFormatException e) { //for checking if the user enterd anything but a number
-            Stock_ItemError.setText("You did not enter a Number Please Enter a Number");
+            stockItemError.setText("You did not enter a Number Please Enter a Number");
         } catch (SQLDataException sqlDataException) {
             System.out.println("Item Not Found");
         } catch (SQLException e) {
             System.out.println("Error with connecting with server");
         }
-
-
     }
 
     @FXML

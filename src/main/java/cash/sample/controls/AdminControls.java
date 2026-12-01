@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
+import java.util.Objects;
 
 public class AdminControls extends BaseControl {
     //the below get a text field to get user input from the Create Account GUI
@@ -49,6 +50,12 @@ public class AdminControls extends BaseControl {
 
     @FXML
     CheckBox createItemRestricted;
+
+    @FXML
+    TextField deleteItemText;
+
+    @FXML
+    Text deleteItemError;
 
     public AdminControls(DataSource source) {
         super(source);
@@ -159,39 +166,32 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    @FXML
-    TextField Delete_ItemText;
+    public void deleteItem() throws SQLException { //deletes an Item
+        final String sql = "DELETE FROM items WHERE Name =  ?";
 
-    @FXML
-    Text DeleteItemError;
+        try(Connection connection = dataSource.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-    public void Delete_Item() throws SQLException { //deletes an Item
+            preparedStatement.setString(1, deleteItemText.getText().toLowerCase());
+            int affectedRows = preparedStatement.executeUpdate();
 
+            switch (affectedRows) {
+                case 0:
+                    deleteItemError.setText("Deleted Item");
+                    break;
+                case 1:
+                    deleteItemError.setText("Item not Found");
+                    break;
+                default:
+                    deleteItemError.setText("There was an unexcpected Item");
+            }
+        } catch(SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-        Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-        String sql = "DELETE FROM items WHERE Name =  ?";
-
-        PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
-        preparedStatement.setString(1, Delete_ItemText.getText().toLowerCase());
-
-
-        int affectedRows = preparedStatement.executeUpdate();
-
-        if (affectedRows == 1) {
-            DeleteItemError.setText("Deleted Item");
-        } else if (affectedRows == 0) {
-            DeleteItemError.setText("Item not Found");
-        } else {
-            DeleteItemError.setText("There was an unexcpected Item");
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
 
     public void View_Account() throws IOException {

@@ -1,7 +1,5 @@
 package cash.sample;
 
-
-
 import java.io.*;
 
 public class User implements Serializable {
@@ -32,11 +30,7 @@ public class User implements Serializable {
         Name = name;
     }
 
-    public void setHoursWorked(long hoursWorked) {
-        HoursWorked = hoursWorked;
-
-
-    }
+    public void setHoursWorked(long hoursWorked) { HoursWorked = hoursWorked; }
 
     public void setGrossEarning(double grossEarning) {
         GrossEarning = grossEarning;
@@ -51,6 +45,4 @@ public class User implements Serializable {
     public void setUser_Rights(String user_Rights) {
         User_Rights = user_Rights;
     }
-
-
 }

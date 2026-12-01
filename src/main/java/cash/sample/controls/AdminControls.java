@@ -2,332 +2,284 @@ package cash.sample.controls;
 
 import cash.sample.Main;
 import cash.sample.User;
+import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
-
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
 import javax.sql.DataSource;
 import java.io.IOException;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.*;
 
-public class Admin_Controls extends BaseControl {
-    public Admin_Controls(DataSource source) {
+public class AdminControls extends BaseControl {
+    //the below get a text field to get user input from the Create Account GUI
+    @FXML
+    private TextField enterName;
+
+    @FXML
+    private Text createAccountTitle;
+
+    @FXML
+    private TextField password;
+
+    @FXML
+    private CheckBox adminCheck;
+
+    @FXML
+    private TextField passCheck;
+
+    @FXML
+    TextField createItemItemName;
+
+    @FXML
+    TextField createItemItemPrice;
+
+    @FXML
+    Text createItemError;
+
+    @FXML
+    CheckBox createItemRestricted;
+
+    @FXML
+    TextField deleteItemText;
+
+    @FXML
+    Text deleteItemError;
+
+    @FXML
+    TextField stockItemQuantity;
+
+    @FXML
+    TextField stockItemName;
+
+    @FXML
+    Text stockItemError;
+
+    public AdminControls(DataSource source) {
         super(source);
     }
 
-    public void Create_Account(ActionEvent w) throws IOException {
-
-
+    public void createAccount(ActionEvent w) {
         Stage Current = (Stage) ((Node) w.getSource()).getScene().getWindow(); //for getting the main menu stage
 
-        Current.close(); //closes the main menu stage
+        try {
+            Current.close(); //closes the main menu stage
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage Stage_Account_Creation = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Create_Account.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Account_Creation.setTitle("Account Creation!");
-        Stage_Account_Creation.setScene(scene);
-        Stage_Account_Creation.show();
-
-
-    }
-
-    //the below get a text field to get user input from the Create Account GUI
-    @FXML
-    private TextField Enter_Name;
-
-    @FXML
-    private Text CreateAccountTitle;
-
-    @FXML
-    private TextField Password;
-    @FXML
-    private CheckBox Admin_Check;
-    @FXML
-    private TextField Pass_Check;
-
-    public void Submit_create(ActionEvent w) throws IOException { //creates new account
-//        User.Create_Account(Enter_Name.getText());
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createAccount.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Account_Creation.setTitle("Account Creation!");
+            Stage_Account_Creation.setScene(scene);
+            Stage_Account_Creation.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
+    }
 
-            Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
+    public void submitCreate(ActionEvent w) throws IOException { //creates new account
+        //        User.createAccount(Enter_Name.getText());
 
-            //used to covert text boxes to string
+        try(Connection connection = dataSource.getConnection()) {
+            String password = this.password.getText();
+            String userRights = "Staff";
 
-            String name = Enter_Name.getText();
-            String password = Password.getText();
-            String User_Rights = "Staff";
-            boolean Admin = Admin_Check.isSelected();
-            String Passcheck = Pass_Check.getText();
-
-            if (Admin) { //used to check if the password was entered multiple times
-                User_Rights = "Admin";
+            if (adminCheck.isSelected()) { //used to check if the password was entered multiple times
+                userRights = "Admin";
             }
 
-            if (!Passcheck.equals(password)) {
-                CreateAccountTitle.setText("Password Is incorrect");
+            if (!this.passCheck.getText().equals(password)) {
+                createAccountTitle.setText("Password Is incorrect");
             } else {
-
-
-                String insert = "INSERT INTO USER  (name, password, Rights)" + //inserts the new account into the databse
+                final String insert = "INSERT INTO USER  (name, password, Rights)" + //inserts the new account into the databse
                         "VALUES (?, ?, ?)";
 
-
                 PreparedStatement preparedStatement = connection.prepareStatement(insert);
-                preparedStatement.setString(1, name.toLowerCase());
+                preparedStatement.setString(1, enterName.getText().toLowerCase());
                 preparedStatement.setString(2, password.toLowerCase());
-                preparedStatement.setString(3, User_Rights);
-
+                preparedStatement.setString(3, userRights);
 
                 preparedStatement.executeUpdate();
                 preparedStatement.close();
-
-
                 Back2Menu(w);
             }
-
-
         } catch (SQLException e) {
-            System.out.println("Error");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
 
+    public void createItem() { //used to create items in the item table
+        final String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
+                "VALUES (?, ?, ?)";
 
-    @FXML
-    TextField Create_Item_ItemName;
+        String itemName = createItemItemName.getText();
 
-    @FXML
-    TextField Create_Item_ItemPrice;
+        BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
+        BigDecimal itemPriceRounder;
 
-    @FXML
-    Text Create_Item_Error;
+        try(Connection connection = dataSource.getConnection()) {
+            itemPriceRounder = itemPrice.setScale(1, RoundingMode.FLOOR);
+            Double price = itemPriceRounder.doubleValue();// this is used to round
 
-    @FXML
-    CheckBox Create_Item_Restricted;
-
-    public void Create_Item() { //used to create items in the item table
-
-
-        try {
-
-
-            String Item_Name = Create_Item_ItemName.getText();
-
-            BigDecimal Item_Price = new BigDecimal(Create_Item_ItemPrice.getText());
-            BigDecimal Item_Price_Rounder;
-
-
-            Item_Price_Rounder = Item_Price.setScale(1, RoundingMode.FLOOR);  // this is used to round
-
-            Double price = Item_Price_Rounder.doubleValue();
-
-
-            System.out.println(Item_Price_Rounder);
+            System.out.println(itemPriceRounder);
             System.out.println(price);
 
-            int restricted;
-
-            if (Create_Item_Restricted.isSelected()) {
-                restricted = 1;
-            } else {
-                restricted = 0;
-            }
-
-
-            Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
-
-
-            String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
-                    "VALUES (?, ?, ?)";
-
+            int restricted = createItemRestricted.isSelected() ? 1 : 0;
 
             PreparedStatement preparedStatement = connection.prepareStatement(insert);
 
-            preparedStatement.setString(1, Item_Name);
+            preparedStatement.setString(1, itemName);
             preparedStatement.setDouble(2, price);
             preparedStatement.setInt(3, restricted);
-
 
             preparedStatement.executeUpdate();
             preparedStatement.close();
 
-            Create_Item_Error.setText("Item Created");
+            createItemError.setText("Item Created");
+        } catch (SQLException | ArithmeticException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-
-        } catch (NumberFormatException q) {
-            Create_Item_Error.setText("Please enter a Number");
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        } catch (NumberFormatException e) {
+            createItemError.setText("Please enter a Number");
         }
-
-
     }
 
+    public void deleteItem() { //deletes an Item
+        final String sql = "DELETE FROM items WHERE Name =  ?";
 
-    @FXML
-    TextField Delete_ItemText;
+        try(Connection connection = dataSource.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-    @FXML
-    Text DeleteItemError;
+            preparedStatement.setString(1, deleteItemText.getText().toLowerCase());
+            int affectedRows = preparedStatement.executeUpdate();
 
-    public void Delete_Item() throws SQLException { //deletes an Item
+            switch (affectedRows) {
+                case 0:
+                    deleteItemError.setText("Deleted Item");
+                    break;
+                case 1:
+                    deleteItemError.setText("Item not Found");
+                    break;
+                default:
+                    deleteItemError.setText("There was an unexcpected Item");
+            }
+        } catch(SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-
-        Connection connection = DriverManager.getConnection( //creates connection with the sql databse
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-        String sql = "DELETE FROM items WHERE Name =  ?";
-
-        PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
-        preparedStatement.setString(1, Delete_ItemText.getText().toLowerCase());
-
-
-        int affectedRows = preparedStatement.executeUpdate();
-
-        if (affectedRows == 1) {
-            DeleteItemError.setText("Deleted Item");
-        } else if (affectedRows == 0) {
-            DeleteItemError.setText("Item not Found");
-        } else {
-            DeleteItemError.setText("There was an unexcpected Item");
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
 
-    public void View_Account() throws IOException {
+    public void viewAccount() {
         Stage Stage_Admin_Login = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("View_Account.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Login.setTitle("Hello!");
-        Stage_Admin_Login.setScene(scene);
-        Stage_Admin_Login.show();
-    }
-
-
-    public void Submit_View() { //submits the user request to view
-
-
-        User user = new User("");
-        String name = Enter_Name.getText();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Login.setTitle("Hello!");
+            Stage_Admin_Login.setScene(scene);
+            Stage_Admin_Login.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-            Connection connection = DriverManager.getConnection(
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
+    }
 
+    public void Submit_View() { //submits the user request to view
+        User user = new User("");
 
-//            Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
+        final String sql = "SELECT * FROM user";
 
+        String name = enterName.getText();
 
-            String sql = "SELECT * FROM user";
+        try(Connection connection = dataSource.getConnection()) {
+            // Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
+
             Statement statement = connection.prepareStatement(sql);
-
             ResultSet resultSet = statement.executeQuery(sql);
 
-
             while (resultSet.next()) {
-
                 user.setName(resultSet.getString("name"));
 
                 if (name.equals(user.getName())) {
                     //tbd add in view account screen
-
-
                     break;
-
-
                 } else {
                     System.out.println("Account not found");
-
-
                     //tbd put in account
                 }
-
             }
-
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
+    public void stockItemSubmit() { //this is the Handling function for submiting Stocking of an Item
+        String Item_Name = stockItemName.getText().toLowerCase();
+        final String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
 
-    @FXML
-    TextField Stock_ItemQuanity;
-    @FXML
-    TextField Stock_ItemName;
-    @FXML
-    Text Stock_ItemError;
-
-    public void Stock_Item_Submit() { //this is the Handling function for submiting Stocking of an Item
-        try {
-            String Item_Name = Stock_ItemName.getText().toLowerCase();
-            int Stock_Quantity = Integer.parseInt(Stock_ItemQuanity.getText());
-
-            Connection connection = DriverManager.getConnection(
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
-            String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(Sql);
+
+            int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
 
             System.out.println(Stock_Quantity);
 
             preparedStatement.setInt(1, Stock_Quantity);
             preparedStatement.setString(2, Item_Name);
 
-            Stock_ItemError.setText("Item Stocked");
+            stockItemError.setText("Item Stocked");
 
             preparedStatement.executeUpdate();
-
             preparedStatement.close();
-
-
         } catch (NumberFormatException e) { //for checking if the user enterd anything but a number
-            Stock_ItemError.setText("You did not enter a Number Please Enter a Number");
+            stockItemError.setText("You did not enter a Number Please Enter a Number");
         } catch (SQLDataException sqlDataException) {
             System.out.println("Item Not Found");
         } catch (SQLException e) {
             System.out.println("Error with connecting with server");
         }
-
-
     }
 
     @FXML
@@ -336,6 +288,7 @@ public class Admin_Controls extends BaseControl {
     TextField Alert_Quanity;
     @FXML
     Text Admin_SettingsError;
+
     public void Alert_Qaunity_Submit() throws SQLException { //creates the alert for the user in the item schema
 
         Connection connection = DriverManager.getConnection(
@@ -368,9 +321,6 @@ public class Admin_Controls extends BaseControl {
         } catch (NumberFormatException e) {
             Stock_ItemError.setText("Pleas enter a number");
         }
-
-
-
 
 
     }
@@ -427,7 +377,6 @@ public class Admin_Controls extends BaseControl {
         }
 
 
-
     }
 
     public void createSettings_Menu(ActionEvent e) throws IOException {
@@ -472,7 +421,7 @@ public class Admin_Controls extends BaseControl {
         Stage CreateItem = new Stage();
 
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Create_Item.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createItem.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 620, 640);
         CreateItem.setTitle("Creation Item");
         CreateItem.setScene(scene);
@@ -554,10 +503,6 @@ public class Admin_Controls extends BaseControl {
     }
 
 
-
-
-
-
     public void Create_SettingsMenu(ActionEvent e) throws IOException {
         Stage Stage_Admin_Menu = new Stage();
 
@@ -571,8 +516,6 @@ public class Admin_Controls extends BaseControl {
         Current.close();
 
     }
-
-
 
 
 }

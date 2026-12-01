@@ -4,12 +4,12 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.controls.Admin_Controls">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.controls.AdminControls">
    <children>
-      <TextField fx:id="Delete_ItemText" layoutX="226.0" layoutY="93.0" />
+      <TextField fx:id="deleteItemText" layoutX="226.0" layoutY="93.0" />
       <Text layoutX="190.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter what Item you wish to delete" />
-      <Button layoutX="247.0" layoutY="176.0" mnemonicParsing="false" onAction="#Delete_Item" prefHeight="46.0" prefWidth="108.0" text="Done" />
+      <Button layoutX="247.0" layoutY="176.0" mnemonicParsing="false" onAction="#deleteItem" prefHeight="46.0" prefWidth="108.0" text="Done" />
       <Button layoutX="247.0" layoutY="242.0" mnemonicParsing="false" onAction="#Back2Menu" prefHeight="46.0" prefWidth="108.0" text="Exit" />
-      <Text fx:id="DeleteItemError" layoutX="191.0" layoutY="131.0" strokeType="OUTSIDE" strokeWidth="0.0" />
+      <Text fx:id="deleteItemError" layoutX="191.0" layoutY="131.0" strokeType="OUTSIDE" strokeWidth="0.0" />
    </children>
 </AnchorPane>

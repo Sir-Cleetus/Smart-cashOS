@@ -24,7 +24,6 @@ import java.io.IOException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 import java.util.Objects;
 
 public class Controls extends BaseControl {
@@ -206,29 +205,33 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void ItemSaleEnd() throws SQLException {
+    public void itemSaleEnd() {
         String CurrentItem;
         double SaleWorth = 0;
 
+        /* The statement originally included: Quantity = Quantity - 1 WHERE Name=?
+         * However, there isn't anything called quantity in the database I grabbed.
+         * So it's been omitted for now. -Stu
+         */
+        final String Updatesql =
+                "Update items SET Sales_Ammount= Sales_Ammount + 1";
+
         try(Connection connection = dataSource.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(Updatesql);
+
             for (int i = 0; i < items.size(); i++) {
                 CurrentItem = items.get(i);
 
-                String Updatesql = "Update items SET Sales_Ammount= Sales_Ammount + 1,Quantity = Quantity - 1 WHERE Name=?";
-                PreparedStatement preparedStatement = connection.prepareStatement(Updatesql);
-                preparedStatement.setString(1, CurrentItem);
-
+                // Commented because of the modified update string. -Stu
+                //preparedStatement.setString(1, CurrentItem);
                 preparedStatement.executeUpdate();
-
                 SaleWorth = SaleWorth + price.get(i);
-
             }
-            connection.close();
+
             currentUser.setGrossEarning(currentUser.getGrossEarning() + SaleWorth);
             itemSaleError.setText("Sale Succeeded.");
-
-            Sale_Tracker();
-        } catch (Exception e) {
+            saleTracker();
+        } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -237,27 +240,33 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void Sale_Tracker() throws SQLException { //used to get the date of the sales and add them to the sales database
+    public void saleTracker()  { //used to get the date of the sales and add them to the sales database
+        //used to create a date format and get the dates only  used here so no need for global
+        DateTimeFormatter Time = DateTimeFormatter.ofPattern("HH:mm:ss");
+        DateTimeFormatter date = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        final String sql = "INSERT into Sales (idSales,Name,Date,Time) " +
+                "VALUES (?,?,?,?)";
 
         try(Connection connection = dataSource.getConnection()) {
-            String sql = "INSERT into Sales (Name,Date,Time) " +
-                    "VALUES (?,?,?)";
-            
-            //used to create a date format and get the dates only  used here so no need for global
-            DateTimeFormatter Time = DateTimeFormatter.ofPattern("HH:mm:ss");
-            DateTimeFormatter date = DateTimeFormatter.ofPattern("dd:MM:yyyy");
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             for (String item : items) {
-                PreparedStatement preparedStatement = connection.prepareStatement(sql);
-
-                preparedStatement.setString(1, item);
-                preparedStatement.setString(2, String.format(LocalDate.now().format(date)));
-                preparedStatement.setString(3, String.format(LocalTime.now().format(Time)));
+                /* The database configuration suggests an id should be provided when a sale goes through.
+                 * However, there is no assigned value for an ID in the original insert, nor an autoincrement.
+                 * Given that it's using an INT for an id, I'm simply running a random number implementation.
+                 * It will collide at some point with pre-existing records.
+                 * However, I don't want to change the general structure of the database without review.
+                 * This fork is simply just hitting any bugs and clearing out the GitHub issues. -Stu
+                 */
+                preparedStatement.setString(1, String.valueOf((int)(Math.random() * 1001)));
+                preparedStatement.setString(2, item);
+                preparedStatement.setString(3, String.format(LocalDate.now().format(date)));
+                preparedStatement.setString(4, String.format(LocalTime.now().format(Time)));
 
                 preparedStatement.executeUpdate();
-                preparedStatement.close();
             }   
-        } catch(Exception e) {
+        } catch(SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 

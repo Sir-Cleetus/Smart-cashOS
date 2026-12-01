@@ -214,56 +214,38 @@ public class AdminControls extends BaseControl {
         }
     }
 
-
     public void Submit_View() { //submits the user request to view
-
-
         User user = new User("");
-        String name = Enter_Name.getText();
+        
+        final String sql = "SELECT * FROM user";
 
-        try {
+        String name = enterName.getText();
 
-            Connection connection = DriverManager.getConnection(
-                    "jdbc:mysql://127.0.0.1:3306/test",
-                    "root",
-                    "1234"
-            );
+        try(Connection connection = dataSource.getConnection()) {
+            // Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
 
-
-//            Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
-
-
-            String sql = "SELECT * FROM user";
             Statement statement = connection.prepareStatement(sql);
-
             ResultSet resultSet = statement.executeQuery(sql);
 
-
             while (resultSet.next()) {
-
                 user.setName(resultSet.getString("name"));
 
                 if (name.equals(user.getName())) {
                     //tbd add in view account screen
-
-
                     break;
-
-
                 } else {
                     System.out.println("Account not found");
-
-
                     //tbd put in account
                 }
-
             }
-
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
-
 
     @FXML
     TextField Stock_ItemQuanity;

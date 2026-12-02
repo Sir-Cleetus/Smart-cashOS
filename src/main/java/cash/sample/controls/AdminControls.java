@@ -223,7 +223,7 @@ public class AdminControls extends BaseControl {
     public void viewAccount() {
         Stage Stage_Admin_Login = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("View_Account.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/View_Account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -393,7 +393,7 @@ public class AdminControls extends BaseControl {
         }
 
         Stage CreateItem = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Settings.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Settings.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try{
@@ -424,7 +424,7 @@ public class AdminControls extends BaseControl {
         }
 
         Stage CreateItem = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_StockAlert.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_StockAlert.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -456,7 +456,7 @@ public class AdminControls extends BaseControl {
 
         Stage CreateItem = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createItem.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/createItem.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -476,7 +476,7 @@ public class AdminControls extends BaseControl {
     public void deleteItemMenu() {
         Stage Stage_Admin_Menu = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_DeleteITem.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_DeleteITem.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -508,7 +508,7 @@ public class AdminControls extends BaseControl {
 
         Stage CreateItem = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Stock_Item.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Stock_Item.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -545,7 +545,7 @@ public class AdminControls extends BaseControl {
     public void backToMenu(ActionEvent e) { //returns the user back to menu tbd refactor name
         Stage Stage_Admin_Menu = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("AdminPage.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/AdminPage.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -567,7 +567,7 @@ public class AdminControls extends BaseControl {
 
     public void backToUserMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Main_Menu.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -589,7 +589,9 @@ public class AdminControls extends BaseControl {
 
     public void createSettingsAdminMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(".fxml"));
+
+        // Not sure what an unnamed file resource is doing. -Stu
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {

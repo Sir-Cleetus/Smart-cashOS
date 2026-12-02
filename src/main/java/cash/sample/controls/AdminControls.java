@@ -533,7 +533,7 @@ public class AdminControls extends BaseControl {
             stage.close();
             Stage Main_Menu = new Stage();
             main.start(Main_Menu);
-        } catch (IllegalStateException | IOException w) {
+        } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 

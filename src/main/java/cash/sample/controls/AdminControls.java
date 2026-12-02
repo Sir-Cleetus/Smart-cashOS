@@ -101,7 +101,7 @@ public class AdminControls extends BaseControl {
         }
 
         Stage Stage_Account_Creation = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createAccount.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {

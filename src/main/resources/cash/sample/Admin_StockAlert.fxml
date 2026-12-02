@@ -11,7 +11,7 @@
       <Text layoutX="210.0" layoutY="53.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter the Name of the Item" />
       <Text layoutX="164.0" layoutY="144.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Enter the Quantity To be Alerted when on or under" wrappingWidth="273.3812255859375" />
       <Button layoutX="238.0" layoutY="247.0" mnemonicParsing="false" onAction="#StockAlert_Submit" prefHeight="44.0" prefWidth="122.0" text="Submit" />
-      <Button layoutX="239.0" layoutY="299.0" mnemonicParsing="false" onAction="#Back2Menu" prefHeight="44.0" prefWidth="122.0" text="Exit" />
+      <Button layoutX="239.0" layoutY="299.0" mnemonicParsing="false" onAction="#backToMenu" prefHeight="44.0" prefWidth="122.0" text="Exit" />
       <Text fx:id="StockAlert_Error" layoutX="290.0" layoutY="213.0" strokeType="OUTSIDE" strokeWidth="0.0" />
       <Text fx:id="Stock_ItemError" layoutX="209.0" layoutY="213.0" strokeType="OUTSIDE" strokeWidth="0.0" />
    </children>

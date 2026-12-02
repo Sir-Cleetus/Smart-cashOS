@@ -142,7 +142,7 @@ public class AdminControls extends BaseControl {
 
                 preparedStatement.executeUpdate();
                 preparedStatement.close();
-                Back2Menu(w);
+                backToMenu(w);
             }
         } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
@@ -384,9 +384,9 @@ public class AdminControls extends BaseControl {
 
         try {
             stage.close();
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(e.getMessage());
+            alertBuilder.setAlertContentText(w.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
@@ -415,9 +415,9 @@ public class AdminControls extends BaseControl {
 
         try {
             stage.close();
-        } catch (IllegalStateException e) {
+        } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(e.getMessage());
+            alertBuilder.setAlertContentText(w.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
@@ -441,110 +441,171 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    public void CreateItem_Menu(ActionEvent event) throws IOException {
-
+    public void createItemMenu(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
-
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createItem.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void DeleteItemMenu() throws IOException {
+    public void deleteItemMenu() {
         Stage Stage_Admin_Menu = new Stage();
 
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_DeleteITem.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Delete Item");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Delete Item");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void CreateStock_Menu(ActionEvent event) throws IOException {
+    public void createStockMenu(ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
 
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Stock_Item.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void Backout(ActionEvent e) throws IOException { // this loads back to the login screen tbd refactor name
-
+    public void backout(ActionEvent e) { // this loads back to the login screen tbd refactor name
         Main main = new Main();
-
-
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+            Stage Main_Menu = new Stage();
+            main.start(Main_Menu);
+        } catch (IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
 
-
-        Stage Main_Menu = new Stage();
-
-        main.start(Main_Menu);
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void Back2Menu(ActionEvent e) throws IOException { //returns the user back to menu tbd refactor name
-
+    public void backToMenu(ActionEvent e) { //returns the user back to menu tbd refactor name
         Stage Stage_Admin_Menu = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("AdminPage.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch (IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void backtoUserMenu(ActionEvent e) throws IOException {
+    public void backToUserMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Main_Menu.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch (IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void Create_SettingsMenu(ActionEvent e) throws IOException {
+    public void createSettingsAdminMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
-
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(".fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
 
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch(IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
-
-
 }

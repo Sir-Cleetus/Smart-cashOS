@@ -456,7 +456,7 @@ public class AdminControls extends BaseControl {
 
         Stage CreateItem = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/createItem.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Item.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {

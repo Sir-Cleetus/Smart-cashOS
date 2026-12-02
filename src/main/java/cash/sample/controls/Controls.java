@@ -144,7 +144,7 @@ public class Controls extends BaseControl {
                     loginTitle.setText("Account not Found");
                 }
             }
-        } catch (SQLException | IOException | NullPointerException e) {
+        } catch (SQLException | IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -365,8 +365,17 @@ public class Controls extends BaseControl {
             Staff_Menu.setScene(scene);
             Staff_Menu.show();
 
-            checkQuantityAlert();
-        } catch (IllegalStateException | IOException | SQLException e) {
+            /* I've removed the reference to the checkQuantityAlert.
+             * I cannot find a reference to the value named quantity in the database.
+             * I also can't find the associated other columns (Quantity_Alert).
+             * As such, I've removed the reference to the function.
+             * Partly because I'm not sure as what the correct structure should be.
+             * Or if there's an unreleased database version that's been worked on which isn't in release.
+             *                              -Stu
+             */
+
+            //checkQuantityAlert();
+        } catch (IllegalStateException | IOException /*| SQLException*/ e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 

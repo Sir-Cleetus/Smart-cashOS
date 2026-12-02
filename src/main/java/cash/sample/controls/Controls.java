@@ -335,16 +335,16 @@ public class Controls extends BaseControl {
     }
 
     public void employeeStart() { //this is the start of the gui for the staff menu
-        Stage Staff_Menu = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
+            Stage Staff_Menu = new Stage();
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
             Staff_Menu.setTitle("Hello");
             Staff_Menu.setScene(scene);
             Staff_Menu.show();
-        } catch(IOException e) {
+        } catch(IllegalStateException | IOException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -353,17 +353,26 @@ public class Controls extends BaseControl {
         }
     }
 
-    public void adminStart() throws IOException, SQLException { //this is the start of the gui and login menu
-        Stage Staff_Menu = new Stage();
+    public void adminStart() { //this is the start of the gui and login menu
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
 
-        Staff_Menu.setTitle("Hello");
-        Staff_Menu.setScene(scene);
-        Staff_Menu.show();
+        try {
+            Stage Staff_Menu = new Stage();
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
 
-        checkQuantityAlert();
+            Staff_Menu.setTitle("Hello");
+            Staff_Menu.setScene(scene);
+            Staff_Menu.show();
+
+            checkQuantityAlert();
+        } catch (IllegalStateException | IOException | SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void checkQuantityAlert() throws SQLException {
@@ -390,23 +399,26 @@ public class Controls extends BaseControl {
 
             resultSet.close();
             preparedStatement.close();
-        } catch (Exception e) {
+        }
+    }
+
+    public void createItemRestrictedPage() { //this is in case a item is age resitricted it creates the menu speretly so it can be closed if they are over the limit
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/RestrictedItem.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
+
+        try {
+            Stage Staff_Menu = new Stage();
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Staff_Menu.setTitle("Restricted Item");
+            Staff_Menu.setScene(scene);
+            Staff_Menu.show();
+        } catch (IllegalStateException | IOException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
             Alert newAlert = alertBuilder.getCreatedAlert();
             newAlert.showAndWait();
         }
-    }
-
-    public void createItemRestrictedPage() throws IOException { //this is in case a item is age resitricted it creates the menu speretly so it can be closed if they are over the limit
-        Stage Staff_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/RestrictedItem.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Staff_Menu.setTitle("Restricted Item");
-        Staff_Menu.setScene(scene);
-        Staff_Menu.show();
     }
 
     public void itemRestrictionNO(ActionEvent event) throws InterruptedException {
@@ -441,18 +453,17 @@ public class Controls extends BaseControl {
     }
 
     public void selfViewSubmit() { //allows the user to view their own account doesnt use the databse as we have their stats in current user
-        Stage Self_view = new Stage();
-
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Self_View_account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene;
 
         try {
+            Stage Self_view = new Stage();
             scene = new Scene(fxmlLoader.load(), 620, 640);
             Self_view.setTitle("View Account");
             Self_view.setScene(scene);
             Self_view.show();
-        } catch (IOException w) {
+        } catch (IllegalStateException | IOException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 

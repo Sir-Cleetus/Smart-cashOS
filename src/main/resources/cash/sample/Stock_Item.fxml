@@ -6,11 +6,11 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cash.sample.controls.AdminControls">
    <children>
-      <TextField fx:id="Stock_ItemName" layoutX="195.0" layoutY="91.0" prefHeight="26.0" prefWidth="210.0" promptText="What Item would You like To input" />
-      <TextField fx:id="Stock_ItemQuanity" layoutX="195.0" layoutY="165.0" prefHeight="26.0" prefWidth="210.0" promptText="How many is being stocked" />
-      <Button fx:id="Stock_Exit" layoutX="133.0" layoutY="263.0" mnemonicParsing="false" onAction="#backToMenu" prefHeight="56.0" prefWidth="123.0" text="Exit" />
-      <Button fx:id="Stock_Submit" layoutX="343.0" layoutY="263.0" mnemonicParsing="false" onAction="#stockItemSubmit" prefHeight="56.0" prefWidth="123.0" text="Submit" />
+      <TextField fx:id="stockItemName" layoutX="195.0" layoutY="91.0" prefHeight="26.0" prefWidth="210.0" promptText="What Item would You like To input" />
+      <TextField fx:id="stockItemQuantity" layoutX="195.0" layoutY="165.0" prefHeight="26.0" prefWidth="210.0" promptText="How many is being stocked" />
+      <Button fx:id="stockExit" layoutX="133.0" layoutY="263.0" mnemonicParsing="false" onAction="#backToMenu" prefHeight="56.0" prefWidth="123.0" text="Exit" />
+      <Button fx:id="stockSubmit" layoutX="343.0" layoutY="263.0" mnemonicParsing="false" onAction="#stockItemSubmit" prefHeight="56.0" prefWidth="123.0" text="Submit" />
       <Text layoutX="205.0" layoutY="77.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter the Item Being Stocked" />
-      <Text fx:id="Stock_ItemError" layoutX="203.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter the Quanity of said Item" />
+      <Text fx:id="stockItemError" layoutX="203.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter the Quanity of said Item" />
    </children>
 </AnchorPane>

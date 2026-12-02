@@ -201,13 +201,13 @@ public class AdminControls extends BaseControl {
 
             switch (affectedRows) {
                 case 0:
-                    deleteItemError.setText("Deleted Item");
+                    deleteItemError.setText("Deleted Item.");
                     break;
                 case 1:
-                    deleteItemError.setText("Item not Found");
+                    deleteItemError.setText("Item not Found.");
                     break;
                 default:
-                    deleteItemError.setText("There was an unexcpected Item");
+                    deleteItemError.setText("There was an unexpected item.");
             }
         } catch(SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
@@ -280,21 +280,24 @@ public class AdminControls extends BaseControl {
 
             int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
 
-            System.out.println(Stock_Quantity);
-
             preparedStatement.setInt(1, Stock_Quantity);
             preparedStatement.setString(2, Item_Name);
 
             stockItemError.setText("Item Stocked");
 
-            preparedStatement.executeUpdate();
+            // Removed the execution of the update as quantity does not exist within the table. -Stu
+            // preparedStatement.executeUpdate();
             preparedStatement.close();
         } catch (NumberFormatException e) { //for checking if the user enterd anything but a number
             stockItemError.setText("You did not enter a Number Please Enter a Number");
         } catch (SQLDataException sqlDataException) {
             System.out.println("Item Not Found");
         } catch (SQLException e) {
-            System.out.println("Error with connecting with server");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 

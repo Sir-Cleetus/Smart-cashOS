@@ -74,7 +74,7 @@ public class Controls extends BaseControl {
     public void getAdminMenu(ActionEvent e) { //used to load the getAdminMenu menu
         Stage Admin_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("AdminPage.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/AdminPage.fxml"));
         Scene scene;
         try {
             ControlResolver.resolveControl(fxmlLoader, dataSource);
@@ -155,7 +155,7 @@ public class Controls extends BaseControl {
 
     public void startSales() { //used to put the user into the sales screen
         Stage Sales_Tracker = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Item_Sales.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/Item_Sales.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -355,7 +355,7 @@ public class Controls extends BaseControl {
 
     public void adminStart() throws IOException, SQLException { //this is the start of the gui and login menu
         Stage Staff_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Main_Menu.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene = new Scene(fxmlLoader.load(), 620, 640);
 
@@ -401,7 +401,7 @@ public class Controls extends BaseControl {
 
     public void createItemRestrictedPage() throws IOException { //this is in case a item is age resitricted it creates the menu speretly so it can be closed if they are over the limit
         Stage Staff_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("RestrictedItem.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/RestrictedItem.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene = new Scene(fxmlLoader.load(), 620, 640);
         Staff_Menu.setTitle("Restricted Item");

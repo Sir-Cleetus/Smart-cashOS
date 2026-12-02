@@ -154,20 +154,18 @@ public class AdminControls extends BaseControl {
     }
 
     public void createItem() { //used to create items in the item table
-        final String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
-                "VALUES (?, ?, ?)";
+        // Restricted has been removed from the insert, the table doesn't contain it in the downloadable version.
+        final String insert = "INSERT INTO items  (Name, Price)" + //inserts the new item into the databse
+                "VALUES (?, ?)";
 
         String itemName = createItemItemName.getText();
 
-        BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
-        BigDecimal itemPriceRounder;
-
         try(Connection connection = dataSource.getConnection()) {
+            BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
+            BigDecimal itemPriceRounder;
+
             itemPriceRounder = itemPrice.setScale(1, RoundingMode.FLOOR);
             Double price = itemPriceRounder.doubleValue();// this is used to round
-
-            System.out.println(itemPriceRounder);
-            System.out.println(price);
 
             int restricted = createItemRestricted.isSelected() ? 1 : 0;
 
@@ -175,7 +173,7 @@ public class AdminControls extends BaseControl {
 
             preparedStatement.setString(1, itemName);
             preparedStatement.setDouble(2, price);
-            preparedStatement.setInt(3, restricted);
+            //preparedStatement.setInt(3, restricted);
 
             preparedStatement.executeUpdate();
             preparedStatement.close();

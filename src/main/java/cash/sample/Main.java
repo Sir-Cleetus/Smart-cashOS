@@ -28,22 +28,22 @@ public class Main extends Application {
         launch(args);
     }
 
-    public void start(Stage Main_Menu) throws IOException {
+    public void start(Stage Main_Menu) {
         DatabaseConfig config = DatabaseLoader.loadEnvironment();
         MySqlDataSourceFactory factory = new MySqlDataSourceFactory();
         DataSource dataSource = factory.createDataSource(config);
 
         //this is the start of the gui and login menu
-        Stage Login = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Staff_Login.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
         Scene scene;
         try {
+            Stage Login = new Stage();
             scene = new Scene(fxmlLoader.load(), 620, 640);
             Login.setTitle("Staff Login");
             Login.setScene(scene);
             Login.show();
-        } catch (IOException e) {
+        } catch (IllegalStateException | IOException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 

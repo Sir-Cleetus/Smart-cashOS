@@ -5,9 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4fa400b8-b0fa-4f06-85e3-7b465e76f53a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/errorDialogueBox.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_StockAlert.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_StockAlert.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_settings.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/cash/sample/Admin_settings.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,61 +39,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.659940816184645E-104" />
-      <entry key="S2" value="2.6732526578510275E-26" />
-      <entry key="S5" value="8.93423625582661E-11" />
-      <entry key="S10" value="1.336536599948266E-5" />
-      <entry key="S30" value="0.03767901372281123" />
-      <entry key="S60" value="0.2843991826669255" />
-      <entry key="M2" value="1.1555688928875698" />
-      <entry key="M5" value="5.65285719849287" />
-      <entry key="M10" value="13.849331903204098" />
-      <entry key="M15" value="23.840177765066517" />
-      <entry key="M30" value="57.023977061554426" />
-      <entry key="H1" value="113.53244842459291" />
-      <entry key="H2" value="193.38125939283927" />
-      <entry key="H4" value="280.05108707297234" />
-      <entry key="D1" value="411.76072003027974" />
-      <entry key="W1" value="443.39171706605026" />
+      <entry key="MS100" value="3.512304895534012E-22" />
+      <entry key="MS500" value="5.118214187024547E-5" />
+      <entry key="S2" value="0.08572529078429693" />
+      <entry key="S5" value="0.4388769570258371" />
+      <entry key="S10" value="0.8690630918106853" />
+      <entry key="S30" value="1.5810994314618463" />
+      <entry key="S60" value="2.0291951453993087" />
+      <entry key="M2" value="2.410027070366121" />
+      <entry key="M5" value="2.751213911281753" />
+      <entry key="M10" value="3.2039022400413524" />
+      <entry key="M15" value="3.9343120121255617" />
+      <entry key="M30" value="6.3122826951336934" />
+      <entry key="H1" value="9.653938392821045" />
+      <entry key="H2" value="17.242292174853105" />
+      <entry key="H4" value="39.89625781645028" />
+      <entry key="D1" value="324.8988233702286" />
+      <entry key="W1" value="702.6441748138442" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0008155155702865" />
-      <entry key="MS500" value="1.248814165283832" />
-      <entry key="S2" value="2.16193525076544" />
-      <entry key="S5" value="3.2617416351422728" />
-      <entry key="S10" value="4.145414536206063" />
-      <entry key="S30" value="5.251518146389624" />
-      <entry key="S60" value="5.978679530220691" />
-      <entry key="M2" value="6.965482768926495" />
-      <entry key="M5" value="8.906950494186532" />
-      <entry key="M10" value="11.965789008520597" />
-      <entry key="M15" value="16.274477782898025" />
-      <entry key="M30" value="31.942008806803372" />
-      <entry key="H1" value="59.587604296779425" />
-      <entry key="H2" value="97.24002974900358" />
-      <entry key="H4" value="135.30608453852548" />
-      <entry key="D1" value="189.31714457324608" />
-      <entry key="W1" value="201.80223514631632" />
+      <entry key="MS100" value="1.0000000079853346" />
+      <entry key="MS500" value="1.02401371847656" />
+      <entry key="S2" value="1.4115599997849035" />
+      <entry key="S5" value="1.9928117082075483" />
+      <entry key="S10" value="2.711196269352524" />
+      <entry key="S30" value="3.887170723635117" />
+      <entry key="S60" value="4.378455027546382" />
+      <entry key="M2" value="4.670741142185428" />
+      <entry key="M5" value="4.9394326021715065" />
+      <entry key="M10" value="5.729562265131681" />
+      <entry key="M15" value="6.932233683815888" />
+      <entry key="M30" value="10.579938032871883" />
+      <entry key="H1" value="15.389923242315293" />
+      <entry key="H2" value="23.238513950978913" />
+      <entry key="H4" value="40.50035710833543" />
+      <entry key="D1" value="192.00082805492818" />
+      <entry key="W1" value="374.1637277733775" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.01009650679657728" />
-      <entry key="MS500" value="0.4116502498070476" />
-      <entry key="S2" value="1.3339270155968017" />
-      <entry key="S5" value="2.4448083450179148" />
-      <entry key="S10" value="3.44081869505007" />
-      <entry key="S30" value="4.908470113216137" />
-      <entry key="S60" value="6.03620890708629" />
-      <entry key="M2" value="7.988285094353345" />
-      <entry key="M5" value="14.490484869833294" />
-      <entry key="M10" value="25.76713956254336" />
-      <entry key="M15" value="40.0708272898008" />
-      <entry key="M30" value="88.92345979442212" />
-      <entry key="H1" value="173.08037186041167" />
-      <entry key="H2" value="290.5883091724064" />
-      <entry key="H4" value="415.33374178104117" />
-      <entry key="D1" value="601.0722576175057" />
-      <entry key="W1" value="645.1930938794204" />
+      <entry key="MS100" value="0.003594483046084435" />
+      <entry key="MS500" value="0.3325931454704221" />
+      <entry key="S2" value="1.1298147024132024" />
+      <entry key="S5" value="2.152913749441467" />
+      <entry key="S10" value="3.347092057674646" />
+      <entry key="S30" value="5.334751478336982" />
+      <entry key="S60" value="6.327233346190362" />
+      <entry key="M2" value="7.0358436187871005" />
+      <entry key="M5" value="7.6711266860617435" />
+      <entry key="M10" value="8.922539257220171" />
+      <entry key="M15" value="10.858040604603863" />
+      <entry key="M30" value="16.885943885302375" />
+      <entry key="H1" value="25.039289091321873" />
+      <entry key="H2" value="40.47716252037934" />
+      <entry key="H4" value="80.39278330973403" />
+      <entry key="D1" value="516.8945474451112" />
+      <entry key="W1" value="1076.8063771672823" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -108,32 +108,32 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.HelloApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;refactor/error-handling&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/lewis/Documents/project/Version 0.1/Smart-cashOS/src/main/resources/cash/sample&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.HelloApplication.executor": "Run",
+    "Application.Main.executor": "Debug",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "refactor/admin-controls",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/lewis/Documents/project/Version 0.1/Smart-cashOS/src/main/resources/cash/sample",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\lewis\Documents\project\Version 0.1\Smart-cashOS\src\main\resources\cash\sample" />
@@ -277,12 +277,27 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <breakpoint enabled="true" type="java-exception">
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IllegalStateException" package="java.lang" />
+          <option name="timeStamp" value="8" />
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>

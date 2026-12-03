@@ -65,6 +65,24 @@ public class AdminControls extends BaseControl {
     @FXML
     Text stockItemError;
 
+    @FXML
+    TextField alertName;
+
+    @FXML
+    TextField alertQuantity;
+
+    @FXML
+    Text adminSettingsError;
+
+    @FXML
+    Text stockAlertError;
+
+    @FXML
+    TextField stockAlertItemName;
+
+    @FXML
+    TextField stockAlertItemAmount;
+
     public AdminControls(DataSource source) {
         super(source);
     }
@@ -83,7 +101,7 @@ public class AdminControls extends BaseControl {
         }
 
         Stage Stage_Account_Creation = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createAccount.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -124,7 +142,7 @@ public class AdminControls extends BaseControl {
 
                 preparedStatement.executeUpdate();
                 preparedStatement.close();
-                Back2Menu(w);
+                backToMenu(w);
             }
         } catch (SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
@@ -136,20 +154,18 @@ public class AdminControls extends BaseControl {
     }
 
     public void createItem() { //used to create items in the item table
-        final String insert = "INSERT INTO items  (Name, Price, Restricted)" + //inserts the new item into the databse
-                "VALUES (?, ?, ?)";
+        // Restricted has been removed from the insert, the table doesn't contain it in the downloadable version.
+        final String insert = "INSERT INTO items  (Name, Price)" + //inserts the new item into the databse
+                "VALUES (?, ?)";
 
         String itemName = createItemItemName.getText();
 
-        BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
-        BigDecimal itemPriceRounder;
-
         try(Connection connection = dataSource.getConnection()) {
+            BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
+            BigDecimal itemPriceRounder;
+
             itemPriceRounder = itemPrice.setScale(1, RoundingMode.FLOOR);
             Double price = itemPriceRounder.doubleValue();// this is used to round
-
-            System.out.println(itemPriceRounder);
-            System.out.println(price);
 
             int restricted = createItemRestricted.isSelected() ? 1 : 0;
 
@@ -157,7 +173,7 @@ public class AdminControls extends BaseControl {
 
             preparedStatement.setString(1, itemName);
             preparedStatement.setDouble(2, price);
-            preparedStatement.setInt(3, restricted);
+            //preparedStatement.setInt(3, restricted);
 
             preparedStatement.executeUpdate();
             preparedStatement.close();
@@ -185,13 +201,13 @@ public class AdminControls extends BaseControl {
 
             switch (affectedRows) {
                 case 0:
-                    deleteItemError.setText("Deleted Item");
+                    deleteItemError.setText("Deleted Item.");
                     break;
                 case 1:
-                    deleteItemError.setText("Item not Found");
+                    deleteItemError.setText("Item not Found.");
                     break;
                 default:
-                    deleteItemError.setText("There was an unexcpected Item");
+                    deleteItemError.setText("There was an unexpected item.");
             }
         } catch(SQLException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
@@ -205,7 +221,7 @@ public class AdminControls extends BaseControl {
     public void viewAccount() {
         Stage Stage_Admin_Login = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("View_Account.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/View_Account.fxml"));
         ControlResolver.resolveControl(fxmlLoader, dataSource);
 
         try {
@@ -264,258 +280,335 @@ public class AdminControls extends BaseControl {
 
             int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
 
-            System.out.println(Stock_Quantity);
-
             preparedStatement.setInt(1, Stock_Quantity);
             preparedStatement.setString(2, Item_Name);
 
             stockItemError.setText("Item Stocked");
 
-            preparedStatement.executeUpdate();
+            // Removed the execution of the update as quantity does not exist within the table. -Stu
+            // preparedStatement.executeUpdate();
             preparedStatement.close();
         } catch (NumberFormatException e) { //for checking if the user enterd anything but a number
             stockItemError.setText("You did not enter a Number Please Enter a Number");
         } catch (SQLDataException sqlDataException) {
             System.out.println("Item Not Found");
         } catch (SQLException e) {
-            System.out.println("Error with connecting with server");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
     }
 
-    @FXML
-    TextField Alert_Name;
-    @FXML
-    TextField Alert_Quanity;
-    @FXML
-    Text Admin_SettingsError;
+    public void alertQuantitySubmit() { //creates the alert for the user in the item schema
+        String itemAmount = stockAlertItemAmount.getText().toLowerCase();
 
-    public void Alert_Qaunity_Submit() throws SQLException { //creates the alert for the user in the item schema
+        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-        Connection connection = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-        try {
-            String ItemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
-            int itemamount2 = Integer.parseInt(ItemAmount);
-//            String sql = "INSERT into alertitems (Name,AlertValue) " +
-//                    "VALUES (?,?)";
-
-            String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-            preparedStatement.setString(1, StockAlert_ItemName.getText());
-            preparedStatement.setInt(2, itemamount2);
+            int itemAmountTwo = Integer.parseInt(itemAmount);
 
+            /*String sql = "INSERT into alertitems (Name,AlertValue) " +
+                    "VALUES (?,?)";*/
+
+            preparedStatement.setString(1, stockAlertItemName.getText());
+            preparedStatement.setInt(2, itemAmountTwo);
 
             int affectedRows = preparedStatement.executeUpdate();
+
             preparedStatement.close();
+
             if (affectedRows > 0) {
-                Stock_ItemError.setText("Stock alert Added");
+                stockItemError.setText("Stock alert added.");
             } else {
-                Stock_ItemError.setText("Item already exsists");
+                stockItemError.setText("Item already exists.");
             }
         } catch (NumberFormatException e) {
-            Stock_ItemError.setText("Pleas enter a number");
+            stockItemError.setText("Pleas enter a number");
+        } catch (SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
-
-
     }
 
+    public void stockAlertSubmit() {
+        String itemName = stockAlertItemName.getText().toLowerCase();
+        String ItemAmount = stockAlertItemAmount.getText().toLowerCase();
+        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-    @FXML
-    Text StockAlert_Error;
-    @FXML
-    TextField StockAlert_ItemName;
-    @FXML
-    TextField StockAlert_ItemAmmount;
-
-    public void StockAlert_Submit() throws SQLException {
-        String ItemName = StockAlert_ItemName.getText().toLowerCase();
-        String ItemAmount = StockAlert_ItemAmmount.getText().toLowerCase();
-        int itemamount2 = Integer.parseInt(ItemAmount);
-
-        Connection connection = DriverManager.getConnection(
-                "jdbc:mysql://127.0.0.1:3306/test",
-                "root",
-                "1234"
-        );
-
-
-//tbd add check to see if item exsists
-
-
-        try {
-//            String sql = "INSERT into alertitems (Name,AlertValue) " +
-//                    "VALUES (?,?)";
-
-            String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
-
+        try(Connection connection = dataSource.getConnection()){
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
-            preparedStatement.setString(2, StockAlert_ItemName.getText().toLowerCase());
-            preparedStatement.setInt(1, itemamount2);
+            int itemAmountTwo = Integer.parseInt(ItemAmount);
 
+            //tbd add check to see if item exsists
+
+            /*String sql = "INSERT into alertitems (Name,AlertValue) " +
+                    "VALUES (?,?)";*/
+
+            preparedStatement.setString(2, stockAlertItemName.getText().toLowerCase());
+            preparedStatement.setInt(1, itemAmountTwo);
 
             int affectedRows = preparedStatement.executeUpdate();
+
             if (affectedRows > 0) {
-                Stock_ItemError.setText("Stock alert Added");
-                preparedStatement.close();
-                connection.close();
+                stockItemError.setText("Stock alert Added");
 
             } else {
-                Stock_ItemError.setText("Item Not found");
-                preparedStatement.close();
-                connection.close();
-
+                stockItemError.setText("Item Not found");
             }
+
+            preparedStatement.close();
+        } catch (SQLException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         } catch (NumberFormatException e) {
-            Stock_ItemError.setText("Pleas enter a number");
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText("The number provided was not valid.");
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
+    }
+
+    public void createSettingsMenu(ActionEvent e)  {
+        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
+
+        try {
+            stage.close();
+        } catch (IllegalStateException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
         }
 
+        Stage CreateItem = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Settings.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try{
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void createSettings_Menu(ActionEvent e) throws IOException {
-
+    public void createQuantityAlert(ActionEvent e) throws IOException {
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch (IllegalStateException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_StockAlert.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Settings.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
-
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void create_QuanityAlert(ActionEvent e) throws IOException {
-        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
-
-        stage.close();
-
-        Stage CreateItem = new Stage();
-
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_StockAlert.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
-
-    }
-
-    public void CreateItem_Menu(ActionEvent event) throws IOException {
-
+    public void createItemMenu(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
 
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Item.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("createItem.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
-
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void DeleteItemMenu() throws IOException {
+    public void deleteItemMenu() {
         Stage Stage_Admin_Menu = new Stage();
 
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_DeleteITem.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_DeleteITem.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Delete Item");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Delete Item");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void CreateStock_Menu(ActionEvent event) throws IOException {
+    public void createStockMenu(ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
 
         Stage CreateItem = new Stage();
 
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Stock_Item.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Stock_Item.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        CreateItem.setTitle("Creation Item");
-        CreateItem.setScene(scene);
-        CreateItem.show();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            CreateItem.setTitle("Creation Item");
+            CreateItem.setScene(scene);
+            CreateItem.show();
+        } catch (IOException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
 
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void Backout(ActionEvent e) throws IOException { // this loads back to the login screen tbd refactor name
-
+    public void backout(ActionEvent e) { // this loads back to the login screen tbd refactor name
         Main main = new Main();
-
-
         Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
-        stage.close();
+        try {
+            stage.close();
+            Stage Main_Menu = new Stage();
+            main.start(Main_Menu);
+        } catch (IllegalStateException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
 
-
-        Stage Main_Menu = new Stage();
-
-        main.start(Main_Menu);
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-
-    public void Back2Menu(ActionEvent e) throws IOException { //returns the user back to menu tbd refactor name
-
+    public void backToMenu(ActionEvent e) { //returns the user back to menu tbd refactor name
         Stage Stage_Admin_Menu = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("AdminPage.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/AdminPage.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch (IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
 
-    public void backtoUserMenu(ActionEvent e) throws IOException {
+    public void backToUserMenu(ActionEvent e) {
+        Stage Stage_Admin_Menu = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
+
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch (IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
+    }
+
+    public void createSettingsAdminMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Admin_Main_Menu.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
+        // Not sure what an unnamed file resource is doing. -Stu
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/.fxml"));
+        ControlResolver.resolveControl(fxmlLoader, dataSource);
 
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
+        try {
+            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
+            Stage_Admin_Menu.setTitle("Admin Menu");
+            Stage_Admin_Menu.setScene(scene);
+            Stage_Admin_Menu.show();
+
+            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
+            Current.close();
+        } catch(IllegalStateException | IOException w) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(w.getMessage());
+
+            Alert newAlert = alertBuilder.getCreatedAlert();
+            newAlert.showAndWait();
+        }
     }
-
-
-    public void Create_SettingsMenu(ActionEvent e) throws IOException {
-        Stage Stage_Admin_Menu = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(".fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-        Stage_Admin_Menu.setTitle("Admin Menu");
-        Stage_Admin_Menu.setScene(scene);
-        Stage_Admin_Menu.show();
-
-        Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-        Current.close();
-
-    }
-
-
 }

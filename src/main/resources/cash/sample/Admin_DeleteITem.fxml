@@ -9,7 +9,7 @@
       <TextField fx:id="deleteItemText" layoutX="226.0" layoutY="93.0" />
       <Text layoutX="190.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Please Enter what Item you wish to delete" />
       <Button layoutX="247.0" layoutY="176.0" mnemonicParsing="false" onAction="#deleteItem" prefHeight="46.0" prefWidth="108.0" text="Done" />
-      <Button layoutX="247.0" layoutY="242.0" mnemonicParsing="false" onAction="#Back2Menu" prefHeight="46.0" prefWidth="108.0" text="Exit" />
+      <Button layoutX="247.0" layoutY="242.0" mnemonicParsing="false" onAction="#backToMenu" prefHeight="46.0" prefWidth="108.0" text="Exit" />
       <Text fx:id="deleteItemError" layoutX="191.0" layoutY="131.0" strokeType="OUTSIDE" strokeWidth="0.0" />
    </children>
 </AnchorPane>

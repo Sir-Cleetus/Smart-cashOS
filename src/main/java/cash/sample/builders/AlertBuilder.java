@@ -28,7 +28,7 @@ public class AlertBuilder implements cash.sample.builders.interfaces.AlertBuilde
         this.alertContentText = contentText;
     }
 
-    public Alert getCreatedAlert() {
+    public Alert createAlert() {
         Alert newAlert = new Alert(this.alertType);
         newAlert.setTitle(this.alertTitle);
         newAlert.setHeaderText(this.alertHeaderText);

@@ -10,4 +10,9 @@ module cash.sample {
     exports cash.sample;
     exports cash.sample.controls;
     opens cash.sample.controls to javafx.fxml;
+    opens cash.sample.factories to javafx.fxml;
+    exports cash.sample.factories;
+    exports cash.sample.builders.enums;
+    exports cash.sample.builders;
+    opens cash.sample.builders to javafx.fxml;
 }

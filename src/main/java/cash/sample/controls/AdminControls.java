@@ -1,7 +1,7 @@
 package cash.sample.controls;
 
 import cash.sample.Main;
-import cash.sample.User;
+import cash.sample.builders.User;
 import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
 import javafx.event.ActionEvent;
@@ -83,8 +83,8 @@ public class AdminControls extends BaseControl {
     @FXML
     TextField stockAlertItemAmount;
 
-    public AdminControls(DataSource source) {
-        super(source);
+    public AdminControls(DataSource source, User user) {
+        super(source, user);
     }
 
     public void createAccount(ActionEvent w) {
@@ -96,13 +96,13 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
 
         Stage Stage_Account_Creation = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Account.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -113,7 +113,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -148,7 +148,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -183,7 +183,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         } catch (NumberFormatException e) {
             createItemError.setText("Please enter a Number");
@@ -213,7 +213,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -222,7 +222,7 @@ public class AdminControls extends BaseControl {
         Stage Stage_Admin_Login = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/View_Account.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -233,13 +233,13 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
 
-    public void Submit_View() { //submits the user request to view
-        User user = new User("");
+    /*public void submitView() { //submits the user request to view
+        // User user = new User("");
 
         final String sql = "SELECT * FROM user";
 
@@ -252,7 +252,7 @@ public class AdminControls extends BaseControl {
             ResultSet resultSet = statement.executeQuery(sql);
 
             while (resultSet.next()) {
-                user.setName(resultSet.getString("name"));
+                // user.setName(resultSet.getString("name"));
 
                 if (name.equals(user.getName())) {
                     //tbd add in view account screen
@@ -266,10 +266,10 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
-    }
+    }*/
 
     public void stockItemSubmit() { //this is the Handling function for submiting Stocking of an Item
         String Item_Name = stockItemName.getText().toLowerCase();
@@ -296,7 +296,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -332,7 +332,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -369,13 +369,13 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         } catch (NumberFormatException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText("The number provided was not valid.");
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -389,13 +389,13 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
 
         Stage CreateItem = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Settings.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try{
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -406,7 +406,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -420,13 +420,13 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
 
         Stage CreateItem = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_StockAlert.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -437,7 +437,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -451,14 +451,14 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
 
         Stage CreateItem = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Item.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -469,7 +469,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -478,7 +478,7 @@ public class AdminControls extends BaseControl {
         Stage Stage_Admin_Menu = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_DeleteITem.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -489,7 +489,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -503,14 +503,14 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
 
         Stage CreateItem = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Stock_Item.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -521,7 +521,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -538,7 +538,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -547,7 +547,7 @@ public class AdminControls extends BaseControl {
         Stage Stage_Admin_Menu = new Stage();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/AdminPage.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -561,7 +561,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -569,7 +569,7 @@ public class AdminControls extends BaseControl {
     public void backToUserMenu(ActionEvent e) {
         Stage Stage_Admin_Menu = new Stage();
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -583,7 +583,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }
@@ -593,7 +593,7 @@ public class AdminControls extends BaseControl {
 
         // Not sure what an unnamed file resource is doing. -Stu
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
             Scene scene = new Scene(fxmlLoader.load(), 620, 640);
@@ -607,7 +607,7 @@ public class AdminControls extends BaseControl {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
     }

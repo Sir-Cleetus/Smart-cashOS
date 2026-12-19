@@ -6,6 +6,7 @@ import cash.sample.config.DatabaseConfig;
 import cash.sample.config.DatabaseLoader;
 import cash.sample.controls.ControlResolver;
 import cash.sample.factories.MySqlDataSourceFactory;
+import cash.sample.builders.User;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
@@ -30,12 +31,11 @@ public class Main extends Application {
 
     public void start(Stage Main_Menu) {
         DatabaseConfig config = DatabaseLoader.loadEnvironment();
-        MySqlDataSourceFactory factory = new MySqlDataSourceFactory();
-        DataSource dataSource = factory.createDataSource(config);
+        DataSource dataSource = MySqlDataSourceFactory.createDataSource(config);
 
         //this is the start of the gui and login menu
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Staff_Login.fxml"));
-        ControlResolver.resolveControl(fxmlLoader, dataSource);
+        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/Staff_Login.fxml"));
+        ControlResolver.resolveDeps(fxmlLoader, dataSource);
         Scene scene;
         try {
             Stage Login = new Stage();
@@ -47,7 +47,7 @@ public class Main extends Application {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
-            Alert newAlert = alertBuilder.getCreatedAlert();
+            Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
         }
         //the actuall login and checker for account is in the controller class for the sake of keeping current track of the User account

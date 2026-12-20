@@ -15,4 +15,6 @@ module cash.sample {
     exports cash.sample.builders.enums;
     exports cash.sample.builders;
     opens cash.sample.builders to javafx.fxml;
+    exports cash.sample.data;
+    opens cash.sample.data to javafx.fxml;
 }

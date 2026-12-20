@@ -5,6 +5,7 @@ import cash.sample.builders.AlertBuilder;
 import cash.sample.config.DatabaseConfig;
 import cash.sample.config.DatabaseLoader;
 import cash.sample.controls.ControlResolver;
+import cash.sample.data.AppContext;
 import cash.sample.factories.MySqlDataSourceFactory;
 import cash.sample.builders.User;
 import javafx.scene.Scene;
@@ -30,8 +31,11 @@ public class Main extends Application {
     }
 
     public void start(Stage Main_Menu) {
-        DatabaseConfig config = DatabaseLoader.loadEnvironment();
-        DataSource dataSource = MySqlDataSourceFactory.createDataSource(config);
+        //DatabaseConfig config = DatabaseLoader.loadEnvironment();
+        //DataSource dataSource = MySqlDataSourceFactory.createDataSource(config);
+
+        AppContext appContext = new AppContext();
+        appContext.setAppContextDataSource(MySqlDataSourceFactory.createDataSource(DatabaseLoader.loadEnvironment()));
 
         //this is the start of the gui and login menu
         FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/Staff_Login.fxml"));

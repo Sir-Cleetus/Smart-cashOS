@@ -10,11 +10,10 @@ public class AppContext {
     public long startShift;
     public long endShift;
     public final DataSource dataSource;
-    public final SceneNavigator navigator;
+    public SceneNavigator navigator;
 
     public AppContext(DataSource providedSource) {
         this.dataSource = providedSource;
-        this.navigator = providedNavigator;
     }
 
     public void setCurrentUser(User currentUser) {
@@ -43,5 +42,13 @@ public class AppContext {
 
     public DataSource getAppContextDataSource() {
         return dataSource;
+    }
+
+    public SceneNavigator getNavigator() {
+        return navigator;
+    }
+
+    public void setNavigator(SceneNavigator navigator) {
+        this.navigator = navigator;
     }
 }

@@ -5,6 +5,7 @@ import cash.sample.builders.AlertBuilder;
 import cash.sample.builders.UserBuilder;
 import cash.sample.builders.enums.UserType;
 import cash.sample.controls.abstracts.BaseControl;
+import cash.sample.data.AppContext;
 import cash.sample.utils.HoursWorkedCalculator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,9 +20,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-import javax.sql.DataSource;
 import java.math.BigDecimal;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.io.IOException;
@@ -32,8 +31,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 public class Controls extends BaseControl {
-    public long startShift; //gets the user current starting time as of shift for u8se
-
     ArrayList<String> items = new ArrayList<>(); //global tbd
     ArrayList<BigDecimal> price = new ArrayList<>(); //global tbd
     ArrayList<String> itemAlert = new ArrayList<>();
@@ -70,22 +67,15 @@ public class Controls extends BaseControl {
     @FXML
     private Text userRevenue;
 
-    public Controls(DataSource source, User user) {
-        super(source, user);
+    public Controls(AppContext appContext) {
+        super(appContext);
     }
 
     public void getAdminMenu(ActionEvent e) { //used to load the getAdminMenu menu
-        Stage Admin_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/AdminPage.fxml"));
-        Scene scene;
         try {
-            ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-            scene = new Scene(fxmlLoader.load(), 620, 640);
-            Admin_Menu.setTitle("Admin Menu");
-            Admin_Menu.setScene(scene);
-            Admin_Menu.show();
-        } catch (IOException w) {
+            this.appContext.getNavigator().openWindow(e, "/cash/sample/AdminPage.fxml", 620,
+                    640, "Admin Menu");
+        } catch (NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -106,9 +96,7 @@ public class Controls extends BaseControl {
 
         final String sql = "SELECT * FROM user"; //used to get the database
 
-        try (Connection connection = dataSource.getConnection()) {
-            Stage User_Login = (Stage) ((Node) w.getSource()).getScene().getWindow();
-
+        try (Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement statement = connection.prepareStatement(sql);
             ResultSet resultSet = statement.executeQuery(sql);
 
@@ -128,7 +116,7 @@ public class Controls extends BaseControl {
                     // Checking data rights for the same null problem. - Stu
                     dataRights = Objects.requireNonNull(resultSet.getString("Rights"), "Data rights result was null.");
 
-                    this.startShift = System.currentTimeMillis();
+                    this.appContext.setStartShift(System.currentTimeMillis());
 
                     UserBuilder userBuilder = new UserBuilder();
 
@@ -137,14 +125,14 @@ public class Controls extends BaseControl {
                     userBuilder.setGrossEarning(BigDecimal.valueOf(dataRevenue));
                     userBuilder.setUserType(dataRights);
 
-                    this.currentUser = userBuilder.createUser();
+                    this.appContext.setCurrentUser(userBuilder.createUser());
 
-                    if (this.currentUser.getUserType() == UserType.ADMIN) {
+                    if (this.appContext.getCurrentUser().getUserType() == UserType.ADMIN) {
                         adminStart();
-                        User_Login.close();
+                        this.appContext.getNavigator().closeScene(w);
                     } else {
                         employeeStart();
-                        User_Login.close();
+                        this.appContext.getNavigator().closeScene(w);
                     }
                 } else {
                     loginTitle.setText("Account not Found");
@@ -160,16 +148,10 @@ public class Controls extends BaseControl {
     } //when the user begins to login this handles the login
 
     public void startSales() { //used to put the user into the sales screen
-        Stage Sales_Tracker = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("/cash/sample/Item_Sales.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Sales_Tracker.setTitle("Hello");
-            Sales_Tracker.setScene(scene);
-            Sales_Tracker.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Item_Sales.fxml", 620, 640,
+                    "Hello");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -183,7 +165,7 @@ public class Controls extends BaseControl {
         Current_Item = itemAdd.getText().toLowerCase();
         final String sql = "SELECT * FROM items ";
 
-        try (Connection connection = dataSource.getConnection()) {
+        try (Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             ResultSet resultSet = preparedStatement.executeQuery(sql);
 
@@ -232,7 +214,7 @@ public class Controls extends BaseControl {
         final String updateSql =
                 "Update items SET Sales_Ammount= Sales_Ammount + 1";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(updateSql);
 
             for (int i = 0; i < items.size(); i++) {
@@ -244,7 +226,7 @@ public class Controls extends BaseControl {
                 saleWorth = saleWorth.add(price.get(i));
             }
 
-            this.currentUser.recordEarning(saleWorth);
+            this.appContext.getCurrentUser().recordEarning(saleWorth);
             itemSaleError.setText("Sale Succeeded.");
             saleTracker();
         } catch (SQLException | IllegalArgumentException e) {
@@ -264,7 +246,7 @@ public class Controls extends BaseControl {
         final String sql = "INSERT into Sales (idSales,Name,Date,Time) " +
                 "VALUES (?,?,?,?)";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             for (String item : items) {
@@ -293,11 +275,9 @@ public class Controls extends BaseControl {
     }
 
     public void submitSales() { //this is used when a user sumbits a sale in here to make it repitible
-        System.out.println(this.currentUser.getGrossEarning());
-
         try {
             double sale = Double.parseDouble(saleValue.getText());
-            this.currentUser.recordEarning(BigDecimal.valueOf(sale));
+            this.appContext.getCurrentUser().recordEarning(BigDecimal.valueOf(sale));
         } catch (NullPointerException | IllegalArgumentException | ArithmeticException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
@@ -306,28 +286,27 @@ public class Controls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        System.out.println(this.currentUser.getGrossEarning());
-        System.out.println(this.currentUser.getName());
+        System.out.println(this.appContext.getCurrentUser().getGrossEarning());
+        System.out.println(this.appContext.getCurrentUser().getName());
     }
 
     public void endSales(ActionEvent w) { //used to end the sale and modify the users stats
         //updates the user info
         final String SQL = "UPDATE user SET Revenue=?, MillisWorked=? WHERE name=?";
         
-        try(Connection connection = dataSource.getConnection()) {
-            this.currentUser.recordHoursWorked(HoursWorkedCalculator.calculate(startShift, System.currentTimeMillis()));
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
+            this.appContext.getCurrentUser().recordHoursWorked(HoursWorkedCalculator.calculate(this.appContext.startShift, System.currentTimeMillis()));
 
             PreparedStatement statement = connection.prepareStatement(SQL);
-            statement.setBigDecimal(1, this.currentUser.getGrossEarning());
-            statement.setLong(2, this.currentUser.getHoursWorked());
-            statement.setString(3, this.currentUser.getName());
+            statement.setBigDecimal(1, this.appContext.getCurrentUser().getGrossEarning());
+            statement.setLong(2, this.appContext.getCurrentUser().getHoursWorked());
+            statement.setString(3, this.appContext.getCurrentUser().getName());
 
             statement.executeUpdate();
             connection.close();
 
-            Stage Sales = (Stage) ((Node) w.getSource()).getScene().getWindow();
-            Sales.close();
-        } catch (SQLException | IllegalArgumentException | ArithmeticException e) {
+            this.appContext.getNavigator().closeScene(w);
+        } catch (SQLException | IllegalArgumentException | IllegalStateException | ArithmeticException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -338,15 +317,11 @@ public class Controls extends BaseControl {
 
     public void employeeStart() { //this is the start of the gui for the staff menu
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
 
         try {
-            Stage Staff_Menu = new Stage();
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Staff_Menu.setTitle("Hello");
-            Staff_Menu.setScene(scene);
-            Staff_Menu.show();
-        } catch(IllegalStateException | IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Staff_Menu.fxml", 620, 640,
+                    "Hello");
+        } catch(IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -356,16 +331,9 @@ public class Controls extends BaseControl {
     }
 
     public void adminStart() { //this is the start of the gui and login menu
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Stage Staff_Menu = new Stage();
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-
-            Staff_Menu.setTitle("Hello");
-            Staff_Menu.setScene(scene);
-            Staff_Menu.show();
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_Main_Menu.fxml", 620, 640,
+                    "Hello");
 
             /* I've removed the reference to the checkQuantityAlert.
              * I cannot find a reference to the value named quantity in the database.
@@ -377,7 +345,7 @@ public class Controls extends BaseControl {
              */
 
             //checkQuantityAlert();
-        } catch (IllegalStateException | IOException /*| SQLException*/ e) {
+        } catch (IllegalStateException | NullPointerException /*| SQLException*/ e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -389,7 +357,7 @@ public class Controls extends BaseControl {
     public void checkQuantityAlert() throws SQLException {
         //checks to see if the quanity is good
         
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             String get_Items = "SELECT * FROM items WHERE Quantity < Quanitity_Alert";
             String Get_Alert = "";
 
@@ -414,16 +382,10 @@ public class Controls extends BaseControl {
     }
 
     public void createItemRestrictedPage() { //this is in case a item is age resitricted it creates the menu speretly so it can be closed if they are over the limit
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/RestrictedItem.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Stage Staff_Menu = new Stage();
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Staff_Menu.setTitle("Restricted Item");
-            Staff_Menu.setScene(scene);
-            Staff_Menu.show();
-        } catch (IllegalStateException | IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/RestrictedItem.fxml", 620, 640,
+                    "Restricted Item");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -440,20 +402,32 @@ public class Controls extends BaseControl {
 
         Thread.sleep(3000);
 
-        Stage Main_Menu = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        Main_Menu.close();
+        try {
+            this.appContext.getNavigator().closeScene(event);
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.createAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void itemRestrictionYes(ActionEvent event) { //if the customer is over the age limit it will close the age restricton Page
-        Stage Main_Menu = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        Main_Menu.close();
+        try {
+            this.appContext.getNavigator().closeScene(event);
+        } catch(IllegalStateException e) {
+            AlertBuilder alertBuilder = new AlertBuilder();
+            alertBuilder.setAlertContentText(e.getMessage());
+
+            Alert newAlert = alertBuilder.createAlert();
+            newAlert.showAndWait();
+        }
     }
 
     public void Logout(ActionEvent e) { //lets the user logout
-        Stage Main_Menu = (Stage) ((Node) e.getSource()).getScene().getWindow();
-
         try{
-            Main_Menu.close();
+            this.appContext.getNavigator().closeScene(e);
         } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
@@ -464,17 +438,10 @@ public class Controls extends BaseControl {
     }
 
     public void selfViewSubmit() { //allows the user to view their own account doesnt use the databse as we have their stats in current user
-        FXMLLoader fxmlLoader = new FXMLLoader(User.class.getResource("Self_View_account.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-        Scene scene;
-
         try {
-            Stage Self_view = new Stage();
-            scene = new Scene(fxmlLoader.load(), 620, 640);
-            Self_view.setTitle("View Account");
-            Self_view.setScene(scene);
-            Self_view.show();
-        } catch (IllegalStateException | IOException w) {
+            this.appContext.getNavigator().openWindow("Self_View_account.fxml", 620, 640,
+                    "View Account");
+        } catch (IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -484,7 +451,7 @@ public class Controls extends BaseControl {
     }
 
     public void updateSelf() { //used to update the self view screen due to the way labels are loaded this is needed
-        userHours.setText(Long.toString(this.currentUser.getHoursWorked()));
-        userRevenue.setText((this.currentUser.getGrossEarning().toString()));
+        userHours.setText(Long.toString(this.appContext.getCurrentUser().getHoursWorked()));
+        userRevenue.setText((this.appContext.getCurrentUser().getGrossEarning().toString()));
     }
 }

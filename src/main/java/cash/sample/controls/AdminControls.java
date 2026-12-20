@@ -4,6 +4,7 @@ import cash.sample.Main;
 import cash.sample.builders.User;
 import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
+import cash.sample.data.AppContext;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -83,15 +84,13 @@ public class AdminControls extends BaseControl {
     @FXML
     TextField stockAlertItemAmount;
 
-    public AdminControls(DataSource source, User user) {
-        super(source, user);
+    public AdminControls(AppContext appContext) {
+        super(appContext);
     }
 
     public void createAccount(ActionEvent w) {
-        Stage Current = (Stage) ((Node) w.getSource()).getScene().getWindow(); //for getting the main menu stage
-
         try {
-            Current.close(); //closes the main menu stage
+            this.appContext.getNavigator().closeScene(w);
         } catch(IllegalStateException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
@@ -100,16 +99,10 @@ public class AdminControls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        Stage Stage_Account_Creation = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Account.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Account_Creation.setTitle("Account Creation!");
-            Stage_Account_Creation.setScene(scene);
-            Stage_Account_Creation.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Create_Account.fxml", 620, 640,
+                    "Account Creation!");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -121,7 +114,7 @@ public class AdminControls extends BaseControl {
     public void submitCreate(ActionEvent w) throws IOException { //creates new account
         //        User.createAccount(Enter_Name.getText());
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             String password = this.password.getText();
             String userRights = "Staff";
 
@@ -160,7 +153,7 @@ public class AdminControls extends BaseControl {
 
         String itemName = createItemItemName.getText();
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             BigDecimal itemPrice = new BigDecimal(createItemItemPrice.getText());
             BigDecimal itemPriceRounder;
 
@@ -193,7 +186,7 @@ public class AdminControls extends BaseControl {
     public void deleteItem() { //deletes an Item
         final String sql = "DELETE FROM items WHERE Name =  ?";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             preparedStatement.setString(1, deleteItemText.getText().toLowerCase());
@@ -219,17 +212,10 @@ public class AdminControls extends BaseControl {
     }
 
     public void viewAccount() {
-        Stage Stage_Admin_Login = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/View_Account.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Admin_Login.setTitle("Hello!");
-            Stage_Admin_Login.setScene(scene);
-            Stage_Admin_Login.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/View_Account.fxml", 620, 640,
+                    "Hello!");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -275,7 +261,7 @@ public class AdminControls extends BaseControl {
         String Item_Name = stockItemName.getText().toLowerCase();
         final String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(Sql);
 
             int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
@@ -306,7 +292,7 @@ public class AdminControls extends BaseControl {
 
         final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-        try(Connection connection = dataSource.getConnection()) {
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             int itemAmountTwo = Integer.parseInt(itemAmount);
@@ -342,7 +328,7 @@ public class AdminControls extends BaseControl {
         String ItemAmount = stockAlertItemAmount.getText().toLowerCase();
         final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
 
-        try(Connection connection = dataSource.getConnection()){
+        try(Connection connection = this.appContext.getAppContextDataSource().getConnection()){
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             int itemAmountTwo = Integer.parseInt(ItemAmount);
@@ -381,10 +367,8 @@ public class AdminControls extends BaseControl {
     }
 
     public void createSettingsMenu(ActionEvent e)  {
-        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
-
         try {
-            stage.close();
+            this.appContext.getNavigator().closeScene(e);
         } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
@@ -393,16 +377,10 @@ public class AdminControls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        Stage CreateItem = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Settings.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try{
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            CreateItem.setTitle("Creation Item");
-            CreateItem.setScene(scene);
-            CreateItem.show();
-        } catch (IOException w) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_Settings.fxml", 620, 640,
+                    "Creation Item");
+        } catch (IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -411,11 +389,9 @@ public class AdminControls extends BaseControl {
         }
     }
 
-    public void createQuantityAlert(ActionEvent e) throws IOException {
-        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
-
+    public void createQuantityAlert(ActionEvent e) {
         try {
-            stage.close();
+            this.appContext.getNavigator().closeScene(e);
         } catch (IllegalStateException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
@@ -424,16 +400,10 @@ public class AdminControls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        Stage CreateItem = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_StockAlert.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            CreateItem.setTitle("Creation Item");
-            CreateItem.setScene(scene);
-            CreateItem.show();
-        } catch (IOException w) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_StockAlert.fxml", 620, 640,
+                    "Creation Item");
+        } catch (IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -443,10 +413,8 @@ public class AdminControls extends BaseControl {
     }
 
     public void createItemMenu(ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
-
         try {
-            stage.close();
+            this.appContext.getNavigator().closeScene(event);
         } catch(IllegalStateException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
@@ -455,17 +423,10 @@ public class AdminControls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        Stage CreateItem = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Create_Item.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            CreateItem.setTitle("Creation Item");
-            CreateItem.setScene(scene);
-            CreateItem.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Create_Item.fxml", 620, 640,
+                    "Creation Item");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -475,17 +436,10 @@ public class AdminControls extends BaseControl {
     }
 
     public void deleteItemMenu() {
-        Stage Stage_Admin_Menu = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_DeleteITem.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Admin_Menu.setTitle("Delete Item");
-            Stage_Admin_Menu.setScene(scene);
-            Stage_Admin_Menu.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_DeleteITem.fxml", 620, 640,
+                    "Delete Item");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -495,10 +449,8 @@ public class AdminControls extends BaseControl {
     }
 
     public void createStockMenu(ActionEvent event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow(); //gets the current window to back out
-
         try {
-            stage.close();
+            this.appContext.getNavigator().closeScene(event);
         } catch(IllegalStateException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
@@ -507,17 +459,10 @@ public class AdminControls extends BaseControl {
             newAlert.showAndWait();
         }
 
-        Stage CreateItem = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Stock_Item.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            CreateItem.setTitle("Creation Item");
-            CreateItem.setScene(scene);
-            CreateItem.show();
-        } catch (IOException e) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Stock_Item.fxml", 620, 640,
+                    "Creation Item");
+        } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
 
@@ -528,10 +473,9 @@ public class AdminControls extends BaseControl {
 
     public void backout(ActionEvent e) { // this loads back to the login screen tbd refactor name
         Main main = new Main();
-        Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow(); //gets the current window to back out
 
         try {
-            stage.close();
+            this.appContext.getNavigator().closeScene(e);
             Stage Main_Menu = new Stage();
             main.start(Main_Menu);
         } catch (IllegalStateException w) {
@@ -544,20 +488,12 @@ public class AdminControls extends BaseControl {
     }
 
     public void backToMenu(ActionEvent e) { //returns the user back to menu tbd refactor name
-        Stage Stage_Admin_Menu = new Stage();
-
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/AdminPage.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Admin_Menu.setTitle("Admin Menu");
-            Stage_Admin_Menu.setScene(scene);
-            Stage_Admin_Menu.show();
+            this.appContext.getNavigator().openWindow("/cash/sample/AdminPage.fxml", 620, 640,
+                    "Admin Menu");
 
-            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-            Current.close();
-        } catch (IllegalStateException | IOException w) {
+            this.appContext.getNavigator().closeScene(e);
+        } catch (IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -567,19 +503,12 @@ public class AdminControls extends BaseControl {
     }
 
     public void backToUserMenu(ActionEvent e) {
-        Stage Stage_Admin_Menu = new Stage();
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Admin_Main_Menu.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Admin_Menu.setTitle("Admin Menu");
-            Stage_Admin_Menu.setScene(scene);
-            Stage_Admin_Menu.show();
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_Main_Menu.fxml", 620, 640,
+                    "Admin Menu");
 
-            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-            Current.close();
-        } catch (IllegalStateException | IOException w) {
+            this.appContext.getNavigator().closeScene(e);
+        } catch (IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 
@@ -589,21 +518,13 @@ public class AdminControls extends BaseControl {
     }
 
     public void createSettingsAdminMenu(ActionEvent e) {
-        Stage Stage_Admin_Menu = new Stage();
-
-        // Not sure what an unnamed file resource is doing. -Stu
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/.fxml"));
-        ControlResolver.resolveDeps(fxmlLoader, dataSource, this.currentUser);
-
         try {
-            Scene scene = new Scene(fxmlLoader.load(), 620, 640);
-            Stage_Admin_Menu.setTitle("Admin Menu");
-            Stage_Admin_Menu.setScene(scene);
-            Stage_Admin_Menu.show();
+            // Not sure what an unnamed file resource is doing. -Stu
+            this.appContext.getNavigator().openWindow("/cash/sample/.fxml", 620, 640,
+                    "Admin Menu");
 
-            Stage Current = (Stage) ((Node) e.getSource()).getScene().getWindow();
-            Current.close();
-        } catch(IllegalStateException | IOException w) {
+            this.appContext.getNavigator().closeScene(e);
+        } catch(IllegalStateException | NullPointerException w) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(w.getMessage());
 

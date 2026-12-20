@@ -5,23 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4fa400b8-b0fa-4f06-85e3-7b465e76f53a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/builders/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/builders/UserBuilder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/builders/enums/UserType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/builders/interfaces/UserBuilder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/utils/MoneyBounds.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/cash/sample/utils/HoursWorkedCalculator.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lib/javafx-sdk-21.0.3/legal/javafx.web/icu_web.md" beforeDir="false" afterPath="$PROJECT_DIR$/Lib/javafx-sdk-21.0.3/legal/javafx.web/icu_web.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/builders/AlertBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/builders/AlertBuilder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/controls/AdminControls.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/AdminControls.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/controls/ControlResolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/ControlResolver.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/controls/abstracts/BaseControl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/controls/abstracts/BaseControl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/factories/MySqlDataSourceFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cash/sample/factories/MySqlDataSourceFactory.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cash/sample/factories/interfaces/DataSourceFactory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,61 +40,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.007546377569725355" />
-      <entry key="MS500" value="0.3763160149426333" />
-      <entry key="S2" value="0.8342705707700152" />
-      <entry key="S5" value="1.403537578403609" />
-      <entry key="S10" value="2.4137337187628862" />
-      <entry key="S30" value="5.3543568647659106" />
-      <entry key="S60" value="7.693656143161875" />
-      <entry key="M2" value="9.918873319253919" />
-      <entry key="M5" value="12.031479851769337" />
-      <entry key="M10" value="12.95553759553477" />
-      <entry key="M15" value="13.469697047319244" />
-      <entry key="M30" value="17.93691482370696" />
-      <entry key="H1" value="38.22151157943419" />
-      <entry key="H2" value="89.20472929027872" />
-      <entry key="H4" value="179.27113557305793" />
-      <entry key="D1" value="598.5495241208392" />
-      <entry key="W1" value="1072.407523281848" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0006372991941728" />
+      <entry key="S2" value="1.2671003547739892" />
+      <entry key="S5" value="1.8938673205943488" />
+      <entry key="S10" value="2.3370543884318105" />
+      <entry key="S30" value="2.749064495619953" />
+      <entry key="S60" value="2.8869689331090216" />
+      <entry key="M2" value="3.0635813305253143" />
+      <entry key="M5" value="3.415347016877741" />
+      <entry key="M10" value="3.733866519224014" />
+      <entry key="M15" value="4.417125273493183" />
+      <entry key="M30" value="10.373511119186977" />
+      <entry key="H1" value="27.781256121489722" />
+      <entry key="H2" value="66.86225908858351" />
+      <entry key="H4" value="150.0411664642659" />
+      <entry key="D1" value="608.4107551149887" />
+      <entry key="W1" value="1129.6517703176387" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000119230699698" />
-      <entry key="S2" value="1.065252705111413" />
-      <entry key="S5" value="1.546438741441678" />
-      <entry key="S10" value="2.5324112798208422" />
-      <entry key="S30" value="5.155284088095386" />
-      <entry key="S60" value="6.894308511970206" />
-      <entry key="M2" value="8.3946472148221" />
-      <entry key="M5" value="9.756869688826638" />
-      <entry key="M10" value="10.338866600344845" />
-      <entry key="M15" value="10.61465379394534" />
-      <entry key="M30" value="13.096564073779282" />
-      <entry key="H1" value="27.188128665506557" />
-      <entry key="H2" value="65.80380670002275" />
-      <entry key="H4" value="133.79559335381538" />
-      <entry key="D1" value="397.65497889627807" />
-      <entry key="W1" value="643.0379430300969" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="5.09926073319121E-240" />
+      <entry key="S10" value="2.6975119602342553E-120" />
+      <entry key="S30" value="3.871775656342641E-40" />
+      <entry key="S60" value="5.655750666571259E-20" />
+      <entry key="M2" value="7.428051560111605E-10" />
+      <entry key="M5" value="9.48750816282843E-4" />
+      <entry key="M10" value="0.13962670849144698" />
+      <entry key="M15" value="0.9402660717976284" />
+      <entry key="M30" value="7.892189071461776" />
+      <entry key="H1" value="26.419650240045424" />
+      <entry key="H2" value="61.88181489189474" />
+      <entry key="H4" value="129.104715214789" />
+      <entry key="D1" value="432.5081242956855" />
+      <entry key="W1" value="711.7339620652174" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.009021472520325572" />
-      <entry key="MS500" value="0.5503697533544115" />
-      <entry key="S2" value="1.518971545886312" />
-      <entry key="S5" value="2.7094491305853134" />
-      <entry key="S10" value="4.74344888658313" />
-      <entry key="S30" value="10.350424704065418" />
-      <entry key="S60" value="14.46574028669661" />
-      <entry key="M2" value="18.22958130374272" />
-      <entry key="M5" value="21.745431226990505" />
-      <entry key="M10" value="23.27083671212339" />
-      <entry key="M15" value="24.067947472744947" />
-      <entry key="M30" value="31.022675782149854" />
-      <entry key="H1" value="65.39778311285764" />
-      <entry key="H2" value="154.99430829855342" />
-      <entry key="H4" value="313.05245312879816" />
-      <entry key="D1" value="996.1961016288207" />
-      <entry key="W1" value="1715.4432770500034" />
+      <entry key="MS100" value="1.4293506382587708E-17" />
+      <entry key="MS500" value="9.29143988726073E-4" />
+      <entry key="S2" value="0.395589875458389" />
+      <entry key="S5" value="1.3333925865015475" />
+      <entry key="S10" value="1.9998807764578383" />
+      <entry key="S30" value="2.6209224132072473" />
+      <entry key="S60" value="2.8206627597584832" />
+      <entry key="M2" value="3.0297423033533932" />
+      <entry key="M5" value="3.4024862284967017" />
+      <entry key="M10" value="3.866095303749689" />
+      <entry key="M15" value="5.350796689872246" />
+      <entry key="M30" value="18.25526026453819" />
+      <entry key="H1" value="54.186343306372976" />
+      <entry key="H2" value="128.7283736159752" />
+      <entry key="H4" value="279.130573938983" />
+      <entry key="D1" value="1040.9096811772051" />
+      <entry key="W1" value="1841.3833308801215" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -132,7 +118,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "refactor/centralised-user-object",
+    "git-widget-placeholder": "fix/incorrect-hours-worked-calculation",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/lewis/Documents/project/Version 0.1/Smart-cashOS/src/main/resources/cash/sample",
@@ -313,43 +299,98 @@
         </breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>312</line>
+          <line>314</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>139</line>
+          <line>141</line>
           <option name="timeStamp" value="18" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>164</line>
+          <line>166</line>
           <option name="timeStamp" value="19" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>323</line>
+          <line>317</line>
           <option name="timeStamp" value="20" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>322</line>
+          <line>316</line>
           <option name="timeStamp" value="21" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>77</line>
+          <line>79</line>
           <option name="timeStamp" value="22" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>80</line>
+          <line>82</line>
           <option name="timeStamp" value="23" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
-          <line>81</line>
+          <line>83</line>
           <option name="timeStamp" value="24" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>319</line>
+          <option name="timeStamp" value="30" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>320</line>
+          <option name="timeStamp" value="31" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>321</line>
+          <option name="timeStamp" value="32" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>322</line>
+          <option name="timeStamp" value="33" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/builders/User.java</url>
+          <line>63</line>
+          <option name="timeStamp" value="40" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/builders/User.java</url>
+          <line>69</line>
+          <option name="timeStamp" value="41" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/builders/User.java</url>
+          <line>59</line>
+          <option name="timeStamp" value="42" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>134</line>
+          <option name="timeStamp" value="43" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>135</line>
+          <option name="timeStamp" value="44" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>136</line>
+          <option name="timeStamp" value="45" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/cash/sample/controls/Controls.java</url>
+          <line>137</line>
+          <option name="timeStamp" value="46" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

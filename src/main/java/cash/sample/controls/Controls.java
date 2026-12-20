@@ -5,6 +5,7 @@ import cash.sample.builders.AlertBuilder;
 import cash.sample.builders.UserBuilder;
 import cash.sample.builders.enums.UserType;
 import cash.sample.controls.abstracts.BaseControl;
+import cash.sample.utils.HoursWorkedCalculator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 
@@ -20,6 +21,7 @@ import javafx.stage.Stage;
 
 import javax.sql.DataSource;
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.io.IOException;
@@ -121,12 +123,12 @@ public class Controls extends BaseControl {
 
                 if (userName.getText().equals(dataName.toLowerCase()) && this.password.getText().equals(dataPass.toLowerCase())) {
                     dataRevenue = resultSet.getDouble("Revenue");
-                    dataHours = resultSet.getDouble("HoursWorked");
+                    dataHours = resultSet.getLong("MillisWorked");
 
                     // Checking data rights for the same null problem. - Stu
                     dataRights = Objects.requireNonNull(resultSet.getString("Rights"), "Data rights result was null.");
 
-                    startShift = System.currentTimeMillis();
+                    this.startShift = System.currentTimeMillis();
 
                     UserBuilder userBuilder = new UserBuilder();
 
@@ -310,30 +312,20 @@ public class Controls extends BaseControl {
 
     public void endSales(ActionEvent w) { //used to end the sale and modify the users stats
         //updates the user info
-        final String SQL = "UPDATE user SET Revenue=?, HoursWorked=? WHERE name=?";
-
-        //code below is for storing the users stats into databse
-        final long endShift = System.currentTimeMillis();
-        long finalTime = endShift - startShift;
-
-        finalTime = finalTime / 1000;
-        finalTime = finalTime / 60;
-        finalTime = finalTime / 60;
+        final String SQL = "UPDATE user SET Revenue=?, MillisWorked=? WHERE name=?";
         
         try(Connection connection = dataSource.getConnection()) {
-            this.currentUser.recordHoursWorked(finalTime);
+            this.currentUser.recordHoursWorked(HoursWorkedCalculator.calculate(startShift, System.currentTimeMillis()));
 
             PreparedStatement statement = connection.prepareStatement(SQL);
             statement.setBigDecimal(1, this.currentUser.getGrossEarning());
-            statement.setDouble(2, this.currentUser.getHoursWorked());
+            statement.setLong(2, this.currentUser.getHoursWorked());
             statement.setString(3, this.currentUser.getName());
 
             statement.executeUpdate();
-
             connection.close();
 
             Stage Sales = (Stage) ((Node) w.getSource()).getScene().getWindow();
-
             Sales.close();
         } catch (SQLException | IllegalArgumentException | ArithmeticException e) {
             AlertBuilder alertBuilder = new AlertBuilder();

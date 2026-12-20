@@ -53,7 +53,7 @@ public class User implements Serializable {
     }
 
     public void recordHoursWorked(long workedHours) throws IllegalArgumentException, ArithmeticException {
-        if(workedHours > Long.MAX_VALUE || workedHours < Long.MIN_VALUE) {
+        if(workedHours == Long.MAX_VALUE || workedHours == Long.MIN_VALUE) {
             throw new ArithmeticException("Provided worked hours cannot be greater than a max long value.");
         }
 
@@ -61,12 +61,6 @@ public class User implements Serializable {
             throw new IllegalArgumentException("Worked hours passed cannot be negative.");
         }
 
-        long updatedHours = this.hoursWorked + workedHours;
-
-        if(updatedHours > Long.MAX_VALUE || updatedHours < Long.MIN_VALUE) {
-            throw new ArithmeticException("Updated worked hours cannot be greater than a max long value.");
-        }
-
-        this.hoursWorked = updatedHours;
+        this.hoursWorked = Math.addExact(this.hoursWorked, workedHours);
     }
 }

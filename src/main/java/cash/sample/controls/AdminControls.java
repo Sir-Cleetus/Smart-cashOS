@@ -1,22 +1,17 @@
 package cash.sample.controls;
 
 import cash.sample.Main;
-import cash.sample.builders.User;
 import cash.sample.builders.AlertBuilder;
 import cash.sample.controls.abstracts.BaseControl;
 import cash.sample.data.AppContext;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-import javax.sql.DataSource;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -437,7 +432,7 @@ public class AdminControls extends BaseControl {
 
     public void deleteItemMenu() {
         try {
-            this.appContext.getNavigator().openWindow("/cash/sample/Admin_DeleteITem.fxml", 620, 640,
+            this.appContext.getNavigator().openWindow("/cash/sample/Admin_DeleteItem.fxml", 620, 640,
                     "Delete Item");
         } catch (IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();

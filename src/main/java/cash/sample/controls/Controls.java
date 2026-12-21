@@ -1,33 +1,30 @@
 package cash.sample.controls;
 
-import cash.sample.builders.User;
 import cash.sample.builders.AlertBuilder;
 import cash.sample.builders.UserBuilder;
 import cash.sample.builders.enums.UserType;
 import cash.sample.controls.abstracts.BaseControl;
+
 import cash.sample.data.AppContext;
 import cash.sample.utils.HoursWorkedCalculator;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalTime;
-import java.io.IOException;
 
+import java.time.LocalTime;
 import java.sql.*;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
+
 import java.util.Objects;
 
 public class Controls extends BaseControl {

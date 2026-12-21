@@ -110,11 +110,11 @@ public class Controls extends BaseControl {
                         "The password result was null.");
 
                 if (userName.getText().equals(dataName.toLowerCase()) && this.password.getText().equals(dataPass.toLowerCase())) {
-                    dataRevenue = resultSet.getDouble("Revenue");
-                    dataHours = resultSet.getLong("MillisWorked");
+                    dataRevenue = resultSet.getBigDecimal("revenue");
+                    dataHours = resultSet.getLong("millis_worked");
 
                     // Checking data rights for the same null problem. - Stu
-                    dataRights = Objects.requireNonNull(resultSet.getString("Rights"), "Data rights result was null.");
+                    dataRights = Objects.requireNonNull(resultSet.getString("rights"), "Data rights result was null.");
 
                     this.appContext.setStartShift(System.currentTimeMillis());
 
@@ -170,12 +170,12 @@ public class Controls extends BaseControl {
             ResultSet resultSet = preparedStatement.executeQuery(sql);
 
             while (resultSet.next()) {
-                String dataItem = Objects.requireNonNull(resultSet.getString("Name"),
+                String dataItem = Objects.requireNonNull(resultSet.getString("name"),
                         "Name cannot be null.");
 
                 Objects.requireNonNull(resultSet.getString("price"), "Price cannot be null.");
 
-                double dataPrice = Double.parseDouble(resultSet.getString("Price"));
+                double dataPrice = Double.parseDouble(resultSet.getString("price"));
 
                 // Can't find the table in the database, so I omitted it. - Stu
                 //int Restricted = resultSet.getInt("Restricted");
@@ -212,7 +212,7 @@ public class Controls extends BaseControl {
          * So it's been omitted for now. -Stu
          */
         final String updateSql =
-                "Update items SET Sales_Ammount= Sales_Ammount + 1";
+                "Update items SET sales_amount= sales_amount + 1";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(updateSql);
@@ -243,7 +243,7 @@ public class Controls extends BaseControl {
         DateTimeFormatter Time = DateTimeFormatter.ofPattern("HH:mm:ss");
         DateTimeFormatter date = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
-        final String sql = "INSERT into Sales (idSales,Name,Date,Time) " +
+        final String sql = "INSERT into Sales (id,name,date,time) " +
                 "VALUES (?,?,?,?)";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
@@ -292,7 +292,7 @@ public class Controls extends BaseControl {
 
     public void endSales(ActionEvent w) { //used to end the sale and modify the users stats
         //updates the user info
-        final String SQL = "UPDATE user SET Revenue=?, MillisWorked=? WHERE name=?";
+        final String SQL = "UPDATE user SET revenue=?, millis_worked=? WHERE name=?";
         
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             this.appContext.getCurrentUser().recordHoursWorked(HoursWorkedCalculator.calculate(this.appContext.startShift, System.currentTimeMillis()));
@@ -358,7 +358,7 @@ public class Controls extends BaseControl {
         //checks to see if the quanity is good
         
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
-            String get_Items = "SELECT * FROM items WHERE Quantity < Quanitity_Alert";
+            String get_Items = "SELECT * FROM items WHERE quantity < quanitity_alert";
             String Get_Alert = "";
 
             PreparedStatement preparedStatement = connection.prepareStatement(get_Items);

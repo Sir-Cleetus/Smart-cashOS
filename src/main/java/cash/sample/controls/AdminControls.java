@@ -120,7 +120,7 @@ public class AdminControls extends BaseControl {
             if (!this.passCheck.getText().equals(password)) {
                 createAccountTitle.setText("Password Is incorrect");
             } else {
-                final String insert = "INSERT INTO USER  (name, password, Rights)" + //inserts the new account into the databse
+                final String insert = "INSERT INTO USER  (name, password, rights)" + //inserts the new account into the databse
                         "VALUES (?, ?, ?)";
 
                 PreparedStatement preparedStatement = connection.prepareStatement(insert);
@@ -143,7 +143,7 @@ public class AdminControls extends BaseControl {
 
     public void createItem() { //used to create items in the item table
         // Restricted has been removed from the insert, the table doesn't contain it in the downloadable version.
-        final String insert = "INSERT INTO items  (Name, Price)" + //inserts the new item into the databse
+        final String insert = "INSERT INTO items  (name, price)" + //inserts the new item into the databse
                 "VALUES (?, ?)";
 
         String itemName = createItemItemName.getText();
@@ -179,7 +179,7 @@ public class AdminControls extends BaseControl {
     }
 
     public void deleteItem() { //deletes an Item
-        final String sql = "DELETE FROM items WHERE Name =  ?";
+        final String sql = "DELETE FROM items WHERE name =  ?";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
@@ -253,16 +253,16 @@ public class AdminControls extends BaseControl {
     }*/
 
     public void stockItemSubmit() { //this is the Handling function for submiting Stocking of an Item
-        String Item_Name = stockItemName.getText().toLowerCase();
-        final String Sql = "Update items SET Quantity = Quantity + ? WHERE Name=?";
+        String itemName = stockItemName.getText().toLowerCase();
+        final String Sql = "Update items SET quantity = quantity + ? WHERE name=?";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(Sql);
 
-            int Stock_Quantity = Integer.parseInt(stockItemQuantity.getText());
+            int stockQuantity = Integer.parseInt(stockItemQuantity.getText());
 
-            preparedStatement.setInt(1, Stock_Quantity);
-            preparedStatement.setString(2, Item_Name);
+            preparedStatement.setInt(1, stockQuantity);
+            preparedStatement.setString(2, itemName);
 
             stockItemError.setText("Item Stocked");
 
@@ -285,7 +285,7 @@ public class AdminControls extends BaseControl {
     public void alertQuantitySubmit() { //creates the alert for the user in the item schema
         String itemAmount = stockAlertItemAmount.getText().toLowerCase();
 
-        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
+        final String sql = "UPDATE items SET quantity_alert = ? WHERE name=?";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
@@ -321,7 +321,7 @@ public class AdminControls extends BaseControl {
     public void stockAlertSubmit() {
         String itemName = stockAlertItemName.getText().toLowerCase();
         String ItemAmount = stockAlertItemAmount.getText().toLowerCase();
-        final String sql = "UPDATE items SET Quanitity_Alert = ? WHERE Name=?";
+        final String sql = "UPDATE items SET quantity_alert = ? WHERE name=?";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()){
             PreparedStatement preparedStatement = connection.prepareStatement(sql);

@@ -90,8 +90,8 @@ public class Controls extends BaseControl {
         String dataPass;
 
         //used to add the stats to the current user object so that the users stats arnt overidden
-        double dataHours;
-        double dataRevenue;
+        long dataHours;
+        BigDecimal dataRevenue;
         String dataRights;
 
         final String sql = "SELECT * FROM user"; //used to get the database
@@ -121,8 +121,8 @@ public class Controls extends BaseControl {
                     UserBuilder userBuilder = new UserBuilder();
 
                     userBuilder.setName(dataName.toLowerCase());
-                    userBuilder.setHoursWorked((long) dataHours);
-                    userBuilder.setGrossEarning(BigDecimal.valueOf(dataRevenue));
+                    userBuilder.setHoursWorked(dataHours);
+                    userBuilder.setGrossEarning(dataRevenue);
                     userBuilder.setUserType(dataRights);
 
                     this.appContext.setCurrentUser(userBuilder.createUser());

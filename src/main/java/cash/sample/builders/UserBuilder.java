@@ -40,7 +40,7 @@ public class UserBuilder implements cash.sample.builders.interfaces.UserBuilder 
 
     @Override
     public void setHoursWorked(long totalHoursWorked) throws IllegalArgumentException, ArithmeticException {
-        if(totalHoursWorked > Long.MAX_VALUE || totalHoursWorked < Long.MIN_VALUE) {
+        if(totalHoursWorked == Long.MAX_VALUE || totalHoursWorked == Long.MIN_VALUE) {
             throw new ArithmeticException("Provided worked hours cannot be greater than a max long value.");
         }
 

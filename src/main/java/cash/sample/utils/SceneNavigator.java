@@ -26,7 +26,7 @@ public record SceneNavigator(AppContext appContext) {
         try {
             return fxmlLoader.load();
         } catch (IOException e) {
-            throw new RuntimeException("Unable to load view: " + e);
+            throw new RuntimeException(e);
         }
     }
 

@@ -313,8 +313,6 @@ public class Controls extends BaseControl {
     }
 
     public void employeeStart() { //this is the start of the gui for the staff menu
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/cash/sample/Staff_Menu.fxml"));
-
         try {
             this.appContext.getNavigator().openWindow("/cash/sample/Staff_Menu.fxml", 620, 640,
                     "Hello");

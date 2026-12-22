@@ -53,9 +53,6 @@ public class Controls extends BaseControl {
     private TextField saleValue;
 
     @FXML
-    Button adminStockAlert;
-
-    @FXML
     Text itemRestrictedItem;
 
     @FXML
@@ -68,13 +65,13 @@ public class Controls extends BaseControl {
         super(appContext);
     }
 
-    public void getAdminMenu(ActionEvent e) { //used to load the getAdminMenu menu
+    public void getMainMenu() {
         try {
-            this.appContext.getNavigator().openWindow(e, "/cash/sample/AdminPage.fxml", 620,
-                    640, "Admin Menu");
-        } catch (NullPointerException w) {
+            this.appContext.getNavigator().openWindow("/cash/sample/Main_Menu.fxml", 620, 640,
+                    "Hello");
+        } catch(IllegalStateException | NullPointerException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(w.getMessage());
+            alertBuilder.setAlertContentText(e.getMessage());
 
             Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();
@@ -124,13 +121,15 @@ public class Controls extends BaseControl {
 
                     this.appContext.setCurrentUser(userBuilder.createUser());
 
-                    if (this.appContext.getCurrentUser().getUserType() == UserType.ADMIN) {
+                    getMainMenu();
+                    this.appContext.getNavigator().closeScene(w);
+                    /*if (this.appContext.getCurrentUser().getUserType() == UserType.ADMIN) {
                         adminStart();
                         this.appContext.getNavigator().closeScene(w);
                     } else {
                         employeeStart();
                         this.appContext.getNavigator().closeScene(w);
-                    }
+                    }*/
                 } else {
                     loginTitle.setText("Account not Found");
                 }
@@ -143,19 +142,6 @@ public class Controls extends BaseControl {
             newAlert.showAndWait();
         }
     } //when the user begins to login this handles the login
-
-    public void startSales() { //used to put the user into the sales screen
-        try {
-            this.appContext.getNavigator().openWindow("/cash/sample/Item_Sales.fxml", 620, 640,
-                    "Hello");
-        } catch (IllegalStateException | NullPointerException e) {
-            AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(e.getMessage());
-
-            Alert newAlert = alertBuilder.createAlert();
-            newAlert.showAndWait();
-        }
-    }
 
     public void itemSales() {
         String Current_Item;
@@ -414,18 +400,6 @@ public class Controls extends BaseControl {
         } catch(IllegalStateException e) {
             AlertBuilder alertBuilder = new AlertBuilder();
             alertBuilder.setAlertContentText(e.getMessage());
-
-            Alert newAlert = alertBuilder.createAlert();
-            newAlert.showAndWait();
-        }
-    }
-
-    public void Logout(ActionEvent e) { //lets the user logout
-        try{
-            this.appContext.getNavigator().closeScene(e);
-        } catch (IllegalStateException w) {
-            AlertBuilder alertBuilder = new AlertBuilder();
-            alertBuilder.setAlertContentText(w.getMessage());
 
             Alert newAlert = alertBuilder.createAlert();
             newAlert.showAndWait();

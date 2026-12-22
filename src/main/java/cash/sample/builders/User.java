@@ -34,6 +34,10 @@ public class User implements Serializable {
 
     public UserType getUserType() { return userType; }
 
+    public boolean isAdmin() {
+        return this.userType == UserType.ADMIN;
+    }
+
     public void recordEarning(BigDecimal earning) throws IllegalArgumentException, ArithmeticException {
         if(earning.compareTo(new BigDecimal("0")) < 0) {
             throw new IllegalArgumentException("Earning cannot be lower than zero.");

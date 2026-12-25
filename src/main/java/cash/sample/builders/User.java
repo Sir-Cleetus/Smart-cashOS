@@ -5,19 +5,26 @@ import cash.sample.utils.MoneyBounds;
 
 import java.io.*;
 import java.math.BigDecimal;
+import java.util.UUID;
 
 // Is serializable still required here? -Stu
 public class User implements Serializable {
+    private final UUID id;
     private final String name;
     private final UserType userType;
     private long hoursWorked;
     private BigDecimal grossEarning;
 
-    User(String username, UserType type, long totalHoursWorked, BigDecimal totalGrossEarning) {
+    User(UUID providedId, String username, UserType type, long totalHoursWorked, BigDecimal totalGrossEarning) {
+        this.id = UUID.randomUUID();
         name = username;
         userType = type;
         hoursWorked = totalHoursWorked;
         grossEarning = totalGrossEarning;
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public String getName() {

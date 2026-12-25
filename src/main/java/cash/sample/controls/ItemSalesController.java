@@ -154,7 +154,7 @@ public class ItemSalesController extends BaseControl {
         final String SQL = "UPDATE user SET revenue=?, millis_worked=? WHERE name=?";
 
         try(Connection connection = this.appContext.getAppContextDataSource().getConnection()) {
-            this.appContext.getCurrentUser().recordHoursWorked(HoursWorkedCalculator.calculate(this.appContext.startShift, System.currentTimeMillis()));
+            this.appContext.getCurrentUser().recordHoursWorked(HoursWorkedCalculator.calculate(this.appContext.getStartShift(), System.currentTimeMillis()));
 
             PreparedStatement statement = connection.prepareStatement(SQL);
             statement.setBigDecimal(1, this.appContext.getCurrentUser().getGrossEarning());

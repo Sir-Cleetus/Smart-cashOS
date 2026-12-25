@@ -6,11 +6,11 @@ import cash.sample.utils.SceneNavigator;
 import javax.sql.DataSource;
 
 public class AppContext {
-    public User currentUser;
-    public long startShift;
-    public long endShift;
-    public final DataSource dataSource;
-    public SceneNavigator navigator;
+    private User currentUser;
+    private long startShift;
+    private long endShift;
+    private final DataSource dataSource;
+    private SceneNavigator navigator;
 
     public AppContext(DataSource providedSource) {
         this.dataSource = providedSource;

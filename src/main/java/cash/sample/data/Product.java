@@ -1,6 +1,7 @@
 package cash.sample.data;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class Product {
@@ -8,13 +9,18 @@ public class Product {
     private final String name;
     private final BigDecimal price;
     private final int salesAmount;
+    private final LocalDateTime creationDate;
+    private final LocalDateTime modificationDate;
 
     public Product(UUID providedId, String providedName, BigDecimal providedPrice,
-                   int providedSalesAmount) {
+                   int providedSalesAmount, LocalDateTime providedDate,
+                   LocalDateTime providedModificationDate) {
         this.id = providedId;
         this.name = providedName;
         this.price = providedPrice;
         this.salesAmount = providedSalesAmount;
+        this.creationDate = providedDate;
+        this.modificationDate = providedModificationDate;
     }
 
     public UUID getId() {
@@ -31,5 +37,13 @@ public class Product {
 
     public int getSalesAmount() {
         return salesAmount;
+    }
+
+    public LocalDateTime getCreationDate() {
+        return creationDate;
+    }
+
+    public LocalDateTime getModificationDate() {
+        return modificationDate;
     }
 }
